@@ -9,7 +9,7 @@ from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
-from .api import health_router, sessions_router
+from .api import audio_router, health_router, sessions_router
 from .api.schemas import ErrorResponse
 from .core import get_logger, settings
 from .core.lifecycle import lifespan
@@ -45,6 +45,7 @@ def create_application() -> FastAPI:
     # Register routers
     app.include_router(health_router)
     app.include_router(sessions_router)
+    app.include_router(audio_router)
     
     return app
 

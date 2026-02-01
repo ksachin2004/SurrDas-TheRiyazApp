@@ -11,7 +11,7 @@ from typing import Optional
 
 from pydantic import BaseModel, Field, validator
 
-from ..database.models import Mood, PracticeType
+from ..database.models import Mood, PracticeType, RecordingSource
 
 
 class SessionCreateRequest(BaseModel):
@@ -137,6 +137,85 @@ class HealthCheckResponse(BaseModel):
     class Config:
         json_encoders = {
             datetime: lambda v: v.isoformat(),
+        }
+
+
+class AudioRecordingResponse(BaseModel):
+    """Schema for audio recording response."""
+    
+    recording_id: uuid.UUID
+    session_id: str
+    file_path: str
+    duration_seconds: float
+    sample_rate: int
+    channels: int
+    bit_depth: int
+    recording_source: RecordingSource
+    raga_context: Optional[str]
+    take_number: int
+    file_size_bytes: int
+    checksum: Optional[str]
+    created_at: datetime
+    
+    class Config:
+        from_attributes = True
+        json_encoders = {
+            datetime: lambda v: v.isoformat(),
+            uuid.UUID: lambda v: str(v),
+        }
+
+
+class AudioUploadResponse(BaseModel):
+    """Schema for audio upload response."""
+    
+    recording_id: uuid.UUID
+    session_id: str
+    take_number: int
+    duration_seconds: float
+    file_size_bytes: int
+    message: str
+    
+    class Config:
+        json_encoders = {
+            uuid.UUID: lambda v: str(v),
+        }
+
+
+class AudioListResponse(BaseModel):
+    """Schema for audio recordings list response."""
+    
+    recordings: list[AudioRecordingResponse]
+    total_count: int
+    session_id: str
+
+
+class AudioMetadataResponse(BaseModel):
+    """Schema for detailed audio metadata response."""
+    
+    recording_id: uuid.UUID
+    session_id: str
+    file_path: str
+    duration_seconds: float
+    sample_rate: int
+    channels: int
+    bit_depth: int
+    recording_source: RecordingSource
+    raga_context: Optional[str]
+    take_number: int
+    file_size_bytes: int
+    checksum: Optional[str]
+    created_at: datetime
+    
+    # Additional metadata
+    format_info: str
+    audio_summary: str
+    file_exists: bool
+    integrity_verified: Optional[bool]
+    
+    class Config:
+        json_encoders = {
+            datetime: lambda v: v.isoformat(),
+            uuid.UUID: lambda v: str(v),
         }
 
 

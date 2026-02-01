@@ -149,3 +149,19 @@ Total: 2 tests, 2 passed, 0 failed
 2026-02-01 23:07:33 - riyaz_tracker.api.sessions - INFO - sessions.py:72 - [Session: 08d891cd-711b-46f5-86c4-b5e27d6065b0] [Session: 08d891cd-711b-46f5-86c4-b5e27d6065b0] [Session: 08d891cd-711b-46f5-86c4-b5e27d6065b0] Created new session: 08d891cd-711b-46f5-86c4-b5e27d6065b0 (raga: Yaman, duration: 30min)
 2026-02-01 23:07:33 - riyaz_tracker.api.sessions - INFO - sessions.py:135 - Retrieved 3 sessions (page 1, total: 3)
 2026-02-01 23:12:45 - riyaz_tracker.server.runner - INFO - run_server.py:77 - Server stopped by user
+2026-02-01 23:39:58 - riyaz_tracker.audio.storage - INFO - storage.py:50 - Audio storage initialized: data\audio
+2026-02-01 23:40:00 - riyaz_tracker.audio.storage - INFO - storage.py:50 - Audio storage initialized: data\audio
+2026-02-01 23:40:01 - riyaz_tracker.scripts.init_db - INFO - init_db.py:143 - Starting database initialization...
+2026-02-01 23:40:01 - riyaz_tracker.scripts.init_db - INFO - init_db.py:23 - Creating database schema...
+2026-02-01 23:40:01 - riyaz_tracker.scripts.init_db - INFO - init_db.py:25 - Database schema created successfully
+2026-02-01 23:40:01 - riyaz_tracker.scripts.init_db - INFO - init_db.py:30 - Populating raga reference data...
+2026-02-01 23:40:02 - riyaz_tracker.scripts.init_db - INFO - init_db.py:112 - Raga Yaman already exists, skipping
+2026-02-01 23:40:02 - riyaz_tracker.scripts.init_db - INFO - init_db.py:112 - Raga Bhairav already exists, skipping
+2026-02-01 23:40:02 - riyaz_tracker.scripts.init_db - INFO - init_db.py:112 - Raga Bhimpalasi already exists, skipping
+2026-02-01 23:40:02 - riyaz_tracker.scripts.init_db - INFO - init_db.py:112 - Raga Todi already exists, skipping
+2026-02-01 23:40:02 - riyaz_tracker.scripts.init_db - INFO - init_db.py:112 - Raga Malkauns already exists, skipping
+2026-02-01 23:40:02 - riyaz_tracker.scripts.init_db - INFO - init_db.py:114 - Raga reference data populated successfully
+2026-02-01 23:40:02 - riyaz_tracker.scripts.init_db - INFO - init_db.py:119 - Creating default user profile...
+2026-02-01 23:40:02 - riyaz_tracker.scripts.init_db - INFO - init_db.py:135 - User profile already exists, skipping
+2026-02-01 23:40:02 - riyaz_tracker.scripts.init_db - INFO - init_db.py:137 - User profile setup completed
+2026-02-01 23:40:02 - riyaz_tracker.scripts.init_db - INFO - init_db.py:157 - Database initialization completed successfully

@@ -109,6 +109,57 @@ class RagaReference(Base):
     created_at: Mapped[datetime] = mapped_column(DateTime, server_default=func.now())
 
 
+class RecordingSource(str, Enum):
+    """Enumeration of audio recording sources."""
+    MICROPHONE = "microphone"
+    IMPORT = "import"
+
+
+class AudioRecording(Base):
+    """
+    Audio recording associated with a riyaz session.
+    
+    Represents immutable audio files with metadata and validation.
+    """
+    __tablename__ = "audio_recordings"
+    
+    # Primary identification
+    recording_id: Mapped[uuid.UUID] = mapped_column(
+        String(36), primary_key=True, default=lambda: str(uuid.uuid4())
+    )
+    session_id: Mapped[str] = mapped_column(
+        String(36), nullable=False, index=True
+    )
+    
+    # File information
+    file_path: Mapped[str] = mapped_column(String(500), nullable=False, unique=True)
+    duration_seconds: Mapped[float] = mapped_column(Float, nullable=False)
+    
+    # Audio format metadata
+    sample_rate: Mapped[int] = mapped_column(Integer, nullable=False)
+    channels: Mapped[int] = mapped_column(Integer, nullable=False)
+    bit_depth: Mapped[int] = mapped_column(Integer, nullable=False)
+    
+    # Recording context
+    recording_source: Mapped[RecordingSource] = mapped_column(String(20), nullable=False)
+    raga_context: Mapped[Optional[str]] = mapped_column(String(50))
+    take_number: Mapped[int] = mapped_column(Integer, nullable=False, default=1)
+    
+    # File integrity
+    file_size_bytes: Mapped[int] = mapped_column(Integer, nullable=False)
+    checksum: Mapped[Optional[str]] = mapped_column(String(64))
+    
+    # Timestamps
+    created_at: Mapped[datetime] = mapped_column(DateTime, server_default=func.now())
+    
+    def __repr__(self) -> str:
+        return (
+            f"<AudioRecording(recording_id={self.recording_id}, "
+            f"session_id={self.session_id}, take={self.take_number}, "
+            f"duration={self.duration_seconds}s)>"
+        )
+
+
 class RiyazSession(Base):
     """
     Core model for riyaz practice sessions.

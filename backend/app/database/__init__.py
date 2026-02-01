@@ -11,14 +11,24 @@ from .connection import (
     get_session,
     test_database_connection,
 )
-from .models import Base, PracticeType, RagaReference, RiyazSession, UserProfile
+from .models import (
+    AudioRecording,
+    Base,
+    PracticeType,
+    RagaReference,
+    RecordingSource,
+    RiyazSession,
+    UserProfile,
+)
 
 __all__ = [
+    "AudioRecording",
     "Base",
     "RiyazSession",
     "UserProfile", 
     "RagaReference",
     "PracticeType",
+    "RecordingSource",
     "engine",
     "SessionLocal",
     "get_database_session",

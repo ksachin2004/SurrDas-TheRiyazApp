@@ -1,0 +1,57 @@
+{
+    "name": "riyaz-tracker",
+    "version": "1.0.0",
+    "description": "Local-first, research-grade Indian classical music practice analysis system",
+    "main": "frontend/electron/main/index.js",
+    "scripts": {
+        "dev": "concurrently \"npm run dev:backend\" \"npm run dev:frontend\"",
+        "dev:backend": "cd backend && uvicorn app.main:app --reload --port 8000",
+        "dev:frontend": "cd frontend && npm run dev",
+        "build": "npm run build:frontend && npm run build:electron",
+        "build:frontend": "cd frontend && npm run build",
+        "build:electron": "electron-builder",
+        "test": "npm run test:backend && npm run test:frontend",
+        "test:backend": "cd backend && pytest tests/",
+        "test:frontend": "cd frontend && npm run test",
+        "lint": "eslint frontend/src --ext .ts,.tsx",
+        "format": "prettier --write \"frontend/src/**/*.{ts,tsx,css}\""
+    },
+    "keywords": [
+        "indian-classical-music",
+        "riyaz",
+        "music-practice",
+        "pitch-detection",
+        "offline-first",
+        "privacy-preserving"
+    ],
+    "author": "Riyaz Tracker Team",
+    "license": "MIT",
+    "devDependencies": {
+        "concurrently": "^8.2.2",
+        "electron": "^28.0.0",
+        "electron-builder": "^24.9.1",
+        "eslint": "^8.56.0",
+        "prettier": "^3.1.1"
+    },
+    "build": {
+        "appId": "com.riyaztracker.app",
+        "productName": "Riyaz Tracker",
+        "directories": {
+            "output": "dist"
+        },
+        "files": [
+            "frontend/dist/**/*",
+            "frontend/electron/**/*",
+            "backend/**/*"
+        ],
+        "win": {
+            "target": "nsis"
+        },
+        "mac": {
+            "target": "dmg"
+        },
+        "linux": {
+            "target": "AppImage"
+        }
+    }
+}

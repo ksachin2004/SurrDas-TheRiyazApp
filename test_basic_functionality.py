@@ -16,7 +16,7 @@ sys.path.insert(0, str(project_root))
 
 from backend.app.core import get_logger, settings
 from backend.app.database import RiyazSession, get_session
-from backend.app.database.models import PracticeType
+from backend.app.core.enums import PracticeType
 
 logger = get_logger("test.basic")
 
@@ -30,7 +30,7 @@ async def test_database_operations():
         with get_session() as session:
             # Create a test riyaz session
             test_session = RiyazSession(
-                date=datetime.now(),
+                date=datetime.now().date(),  # Use date() instead of datetime
                 start_time=datetime.now(),
                 duration_minutes=45,
                 raga="Yaman",
@@ -57,10 +57,14 @@ async def test_database_operations():
                 raise Exception("Failed to retrieve created session")
             
             # Test session listing
-            all_sessions = session.query(RiyazSession).all()
-            logger.info(f"Total sessions in database: {len(all_sessions)}")
+            try:
+                all_sessions = session.query(RiyazSession).all()
+                logger.info(f"Total sessions in database: {len(all_sessions)}")
+            except Exception as e:
+                logger.error(f"Error querying all sessions: {e}")
+                raise
             
-        logger.info("Database operations test passed ✓")
+        logger.info("Database operations test passed")
         return True
         
     except Exception as e:
@@ -94,7 +98,7 @@ async def test_configuration():
             if not directory.exists():
                 raise Exception(f"Required directory does not exist: {directory}")
         
-        logger.info("Configuration test passed ✓")
+        logger.info("Configuration test passed")
         return True
         
     except Exception as e:
@@ -137,7 +141,7 @@ async def main():
         logger.error("Some tests failed!")
         sys.exit(1)
     else:
-        logger.info("All tests passed! ✓")
+        logger.info("All tests passed!")
         sys.exit(0)
 
 

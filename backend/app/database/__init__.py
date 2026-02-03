@@ -14,9 +14,7 @@ from .connection import (
 from .models import (
     AudioRecording,
     Base,
-    PracticeType,
     RagaReference,
-    RecordingSource,
     RiyazSession,
     UserProfile,
 )
@@ -27,8 +25,6 @@ __all__ = [
     "RiyazSession",
     "UserProfile", 
     "RagaReference",
-    "PracticeType",
-    "RecordingSource",
     "engine",
     "SessionLocal",
     "get_database_session",

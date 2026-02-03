@@ -165,3 +165,1192 @@ Total: 2 tests, 2 passed, 0 failed
 2026-02-01 23:40:02 - riyaz_tracker.scripts.init_db - INFO - init_db.py:135 - User profile already exists, skipping
 2026-02-01 23:40:02 - riyaz_tracker.scripts.init_db - INFO - init_db.py:137 - User profile setup completed
 2026-02-01 23:40:02 - riyaz_tracker.scripts.init_db - INFO - init_db.py:157 - Database initialization completed successfully
+2026-02-01 23:42:43 - riyaz_tracker.audio.storage - INFO - storage.py:50 - Audio storage initialized: data\audio
+2026-02-02 17:20:55 - riyaz_tracker.signal_processing.pitch.yin - INFO - yin_algorithm.py:58 - Initialized YIN detector: window=2048, threshold=0.1, freq_range=80.0-800.0Hz
+2026-02-02 17:21:03 - riyaz_tracker.musical_interpretation.swara.mapping - INFO - mapping.py:115 - Initialized swara mapping: Sa=220.0Hz, temperament=just
+2026-02-02 17:36:53 - riyaz_tracker.server.runner - INFO - run_server.py:85 - Starting Riyaz Tracker development server...
+2026-02-02 17:36:53 - riyaz_tracker.server.runner - INFO - run_server.py:22 - Initializing database...
+2026-02-02 17:36:53 - riyaz_tracker.scripts.init_db - INFO - init_db.py:143 - Starting database initialization...
+2026-02-02 17:36:53 - riyaz_tracker.scripts.init_db - INFO - init_db.py:23 - Creating database schema...
+2026-02-02 17:36:53 - riyaz_tracker.scripts.init_db - INFO - init_db.py:25 - Database schema created successfully
+2026-02-02 17:36:53 - riyaz_tracker.scripts.init_db - INFO - init_db.py:30 - Populating raga reference data...
+2026-02-02 17:36:53 - riyaz_tracker.scripts.init_db - INFO - init_db.py:112 - Raga Yaman already exists, skipping
+2026-02-02 17:36:53 - riyaz_tracker.scripts.init_db - INFO - init_db.py:112 - Raga Bhairav already exists, skipping
+2026-02-02 17:36:53 - riyaz_tracker.scripts.init_db - INFO - init_db.py:112 - Raga Bhimpalasi already exists, skipping
+2026-02-02 17:36:53 - riyaz_tracker.scripts.init_db - INFO - init_db.py:112 - Raga Todi already exists, skipping
+2026-02-02 17:36:53 - riyaz_tracker.scripts.init_db - INFO - init_db.py:112 - Raga Malkauns already exists, skipping
+2026-02-02 17:36:53 - riyaz_tracker.scripts.init_db - INFO - init_db.py:114 - Raga reference data populated successfully
+2026-02-02 17:36:53 - riyaz_tracker.scripts.init_db - INFO - init_db.py:119 - Creating default user profile...
+2026-02-02 17:36:53 - riyaz_tracker.scripts.init_db - INFO - init_db.py:135 - User profile already exists, skipping
+2026-02-02 17:36:53 - riyaz_tracker.scripts.init_db - INFO - init_db.py:137 - User profile setup completed
+2026-02-02 17:36:53 - riyaz_tracker.scripts.init_db - INFO - init_db.py:157 - Database initialization completed successfully
+2026-02-02 17:36:54 - riyaz_tracker.server.runner - INFO - run_server.py:30 - Database initialization completed
+2026-02-02 17:36:54 - riyaz_tracker.server.runner - INFO - run_server.py:32 - Init output: Database engine created: sqlite:///./data/database/riyaz_tracker.db
+17:36:53 - INFO - Starting database initialization...
+17:36:53 - INFO - Creating database schema...
+17:36:53 - INFO - Database schema created successfully
+17:36:53 - INFO - Populating raga reference data...
+17:36:53 - INFO - Raga Yaman already exists, skipping
+17:36:53 - INFO - Raga Bhairav already exists, skipping
+17:36:53 - INFO - Raga Bhimpalasi already exists, skipping
+17:36:53 - INFO - Raga Todi already exists, skipping
+17:36:53 - INFO - Raga Malkauns already exists, skipping
+17:36:53 - INFO - Raga reference data populated successfully
+17:36:53 - INFO - Creating default user profile...
+17:36:53 - INFO - User profile already exists, skipping
+17:36:53 - INFO - User profile setup completed
+17:36:53 - INFO - Database initialization completed successfully
+
+2026-02-02 17:36:54 - riyaz_tracker.server.runner - INFO - run_server.py:43 - Running basic functionality tests...
+2026-02-02 17:36:55 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:107 - Starting basic functionality tests...
+2026-02-02 17:36:55 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:117 - 
+--- Running Configuration Test ---
+2026-02-02 17:36:55 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:73 - Testing configuration...
+2026-02-02 17:36:55 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:77 - App name: Riyaz Tracker
+2026-02-02 17:36:55 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:78 - App version: 1.0.0
+2026-02-02 17:36:55 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:79 - Database URL: sqlite:///./data/database/riyaz_tracker.db
+2026-02-02 17:36:55 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:80 - Data root: data
+2026-02-02 17:36:55 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:97 - Configuration test passed ✓
+2026-02-02 17:36:55 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:117 - 
+--- Running Database Operations Test ---
+2026-02-02 17:36:55 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:26 - Testing database operations...
+2026-02-02 17:36:55 - riyaz_tracker.test.basic - ERROR - test_basic_functionality.py:67 - Database operations test failed: (sqlite3.OperationalError) table riyaz_sessions has no column named schema_version
+[SQL: INSERT INTO riyaz_sessions (session_id, date, start_time, end_time, total_duration_minutes, active_singing_duration_minutes, primary_raga, reference_sa, tempo_range_min, tempo_range_max, saptak_focus, time_of_day, physical_state, mental_focus, practice_location, duration_minutes, raga, practice_type, reference_sa_hz, self_assessed_quality, fatigue_level, mood, notes, goals_for_session, achievements_noted, challenges_faced, audio_file_path, audio_quality_score, analysis_completed, analysis_version, schema_version) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) RETURNING created_at, updated_at]
+[parameters: ('09ed7477-df41-4258-9314-f98870c3ddfb', '2026-02-02', '2026-02-02 17:36:55.411906', None, None, None, None, None, None, None, None, None, None, None, None, 45, 'Yaman', <PracticeType.AKAR: 'akar'>, None, 4, 2, None, 'Test session for system verification', None, None, None, None, None, 0, None, 1)]
+(Background on this error at: https://sqlalche.me/e/20/e3q8)
+2026-02-02 17:36:55 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:122 - 
+--- Test Results Summary ---
+2026-02-02 17:36:55 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:128 - Configuration: PASSED
+2026-02-02 17:36:55 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:128 - Database Operations: FAILED
+2026-02-02 17:36:55 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:134 - 
+Total: 2 tests, 1 passed, 1 failed
+2026-02-02 17:36:55 - riyaz_tracker.test.basic - ERROR - test_basic_functionality.py:137 - Some tests failed!
+2026-02-02 17:36:55 - riyaz_tracker.server.runner - ERROR - run_server.py:55 - Basic functionality tests failed: Command '['C:\\Users\\Sachin\\AppData\\Local\\Programs\\Python\\Python312\\python.exe', 'test_basic_functionality.py']' returned non-zero exit status 1.
+2026-02-02 17:36:55 - riyaz_tracker.server.runner - ERROR - run_server.py:57 - Error output: --- Logging error ---
+Traceback (most recent call last):
+  File "C:\Users\Sachin\AppData\Local\Programs\Python\Python312\Lib\logging\__init__.py", line 1163, in emit
+    stream.write(msg + self.terminator)
+  File "C:\Users\Sachin\AppData\Local\Programs\Python\Python312\Lib\encodings\cp1252.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeEncodeError: 'charmap' codec can't encode character '\u2713' in position 44: character maps to <undefined>
+Call stack:
+  File "D:\Testing things\SurrDas\SurrDas-TheRiyazApp\test_basic_functionality.py", line 145, in <module>
+    asyncio.run(main())
+  File "C:\Users\Sachin\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py", line 194, in run
+    return runner.run(main)
+  File "C:\Users\Sachin\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+  File "C:\Users\Sachin\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py", line 674, in run_until_complete
+    self.run_forever()
+  File "C:\Users\Sachin\AppData\Local\Programs\Python\Python312\Lib\asyncio\windows_events.py", line 322, in run_forever
+    super().run_forever()
+  File "C:\Users\Sachin\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py", line 641, in run_forever
+    self._run_once()
+  File "C:\Users\Sachin\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py", line 1986, in _run_once
+    handle._run()
+  File "C:\Users\Sachin\AppData\Local\Programs\Python\Python312\Lib\asyncio\events.py", line 88, in _run
+    self._context.run(self._callback, *self._args)
+  File "D:\Testing things\SurrDas\SurrDas-TheRiyazApp\test_basic_functionality.py", line 118, in main
+    result = await test_func()
+  File "D:\Testing things\SurrDas\SurrDas-TheRiyazApp\test_basic_functionality.py", line 97, in test_configuration
+    logger.info("Configuration test passed \u2713")
+Message: 'Configuration test passed \u2713'
+Arguments: ()
+
+2026-02-02 17:38:21 - riyaz_tracker.server.runner - INFO - run_server.py:85 - Starting Riyaz Tracker development server...
+2026-02-02 17:38:21 - riyaz_tracker.server.runner - INFO - run_server.py:22 - Initializing database...
+2026-02-02 17:38:22 - riyaz_tracker.scripts.init_db - INFO - init_db.py:143 - Starting database initialization...
+2026-02-02 17:38:22 - riyaz_tracker.scripts.init_db - INFO - init_db.py:23 - Creating database schema...
+2026-02-02 17:38:22 - riyaz_tracker.scripts.init_db - INFO - init_db.py:25 - Database schema created successfully
+2026-02-02 17:38:22 - riyaz_tracker.scripts.init_db - INFO - init_db.py:30 - Populating raga reference data...
+2026-02-02 17:38:22 - riyaz_tracker.scripts.init_db - INFO - init_db.py:112 - Raga Yaman already exists, skipping
+2026-02-02 17:38:22 - riyaz_tracker.scripts.init_db - INFO - init_db.py:112 - Raga Bhairav already exists, skipping
+2026-02-02 17:38:22 - riyaz_tracker.scripts.init_db - INFO - init_db.py:112 - Raga Bhimpalasi already exists, skipping
+2026-02-02 17:38:22 - riyaz_tracker.scripts.init_db - INFO - init_db.py:112 - Raga Todi already exists, skipping
+2026-02-02 17:38:22 - riyaz_tracker.scripts.init_db - INFO - init_db.py:112 - Raga Malkauns already exists, skipping
+2026-02-02 17:38:22 - riyaz_tracker.scripts.init_db - INFO - init_db.py:114 - Raga reference data populated successfully
+2026-02-02 17:38:22 - riyaz_tracker.scripts.init_db - INFO - init_db.py:119 - Creating default user profile...
+2026-02-02 17:38:22 - riyaz_tracker.scripts.init_db - INFO - init_db.py:135 - User profile already exists, skipping
+2026-02-02 17:38:22 - riyaz_tracker.scripts.init_db - INFO - init_db.py:137 - User profile setup completed
+2026-02-02 17:38:22 - riyaz_tracker.scripts.init_db - INFO - init_db.py:157 - Database initialization completed successfully
+2026-02-02 17:38:23 - riyaz_tracker.server.runner - INFO - run_server.py:30 - Database initialization completed
+2026-02-02 17:38:23 - riyaz_tracker.server.runner - INFO - run_server.py:32 - Init output: Database engine created: sqlite:///./data/database/riyaz_tracker.db
+17:38:22 - INFO - Starting database initialization...
+17:38:22 - INFO - Creating database schema...
+17:38:22 - INFO - Database schema created successfully
+17:38:22 - INFO - Populating raga reference data...
+17:38:22 - INFO - Raga Yaman already exists, skipping
+17:38:22 - INFO - Raga Bhairav already exists, skipping
+17:38:22 - INFO - Raga Bhimpalasi already exists, skipping
+17:38:22 - INFO - Raga Todi already exists, skipping
+17:38:22 - INFO - Raga Malkauns already exists, skipping
+17:38:22 - INFO - Raga reference data populated successfully
+17:38:22 - INFO - Creating default user profile...
+17:38:22 - INFO - User profile already exists, skipping
+17:38:22 - INFO - User profile setup completed
+17:38:22 - INFO - Database initialization completed successfully
+
+2026-02-02 17:38:23 - riyaz_tracker.server.runner - INFO - run_server.py:43 - Running basic functionality tests...
+2026-02-02 17:38:24 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:107 - Starting basic functionality tests...
+2026-02-02 17:38:24 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:117 - 
+--- Running Configuration Test ---
+2026-02-02 17:38:24 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:73 - Testing configuration...
+2026-02-02 17:38:24 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:77 - App name: Riyaz Tracker
+2026-02-02 17:38:24 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:78 - App version: 1.0.0
+2026-02-02 17:38:24 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:79 - Database URL: sqlite:///./data/database/riyaz_tracker.db
+2026-02-02 17:38:24 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:80 - Data root: data
+2026-02-02 17:38:24 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:97 - Configuration test passed ✓
+2026-02-02 17:38:24 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:117 - 
+--- Running Database Operations Test ---
+2026-02-02 17:38:24 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:26 - Testing database operations...
+2026-02-02 17:38:24 - riyaz_tracker.test.basic - ERROR - test_basic_functionality.py:67 - Database operations test failed: (sqlite3.OperationalError) table riyaz_sessions has no column named schema_version
+[SQL: INSERT INTO riyaz_sessions (session_id, date, start_time, end_time, total_duration_minutes, active_singing_duration_minutes, primary_raga, reference_sa, tempo_range_min, tempo_range_max, saptak_focus, time_of_day, physical_state, mental_focus, practice_location, duration_minutes, raga, practice_type, reference_sa_hz, self_assessed_quality, fatigue_level, mood, notes, goals_for_session, achievements_noted, challenges_faced, audio_file_path, audio_quality_score, analysis_completed, analysis_version, schema_version) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) RETURNING created_at, updated_at]
+[parameters: ('27f72e87-5daa-427b-9192-254bfd2aa02d', '2026-02-02', '2026-02-02 17:38:24.063519', None, None, None, None, None, None, None, None, None, None, None, None, 45, 'Yaman', <PracticeType.AKAR: 'akar'>, None, 4, 2, None, 'Test session for system verification', None, None, None, None, None, 0, None, 1)]
+(Background on this error at: https://sqlalche.me/e/20/e3q8)
+2026-02-02 17:38:24 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:122 - 
+--- Test Results Summary ---
+2026-02-02 17:38:24 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:128 - Configuration: PASSED
+2026-02-02 17:38:24 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:128 - Database Operations: FAILED
+2026-02-02 17:38:24 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:134 - 
+Total: 2 tests, 1 passed, 1 failed
+2026-02-02 17:38:24 - riyaz_tracker.test.basic - ERROR - test_basic_functionality.py:137 - Some tests failed!
+2026-02-02 17:38:24 - riyaz_tracker.server.runner - ERROR - run_server.py:55 - Basic functionality tests failed: Command '['C:\\Users\\Sachin\\AppData\\Local\\Programs\\Python\\Python312\\python.exe', 'test_basic_functionality.py']' returned non-zero exit status 1.
+2026-02-02 17:38:24 - riyaz_tracker.server.runner - ERROR - run_server.py:57 - Error output: --- Logging error ---
+Traceback (most recent call last):
+  File "C:\Users\Sachin\AppData\Local\Programs\Python\Python312\Lib\logging\__init__.py", line 1163, in emit
+    stream.write(msg + self.terminator)
+  File "C:\Users\Sachin\AppData\Local\Programs\Python\Python312\Lib\encodings\cp1252.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeEncodeError: 'charmap' codec can't encode character '\u2713' in position 44: character maps to <undefined>
+Call stack:
+  File "D:\Testing things\SurrDas\SurrDas-TheRiyazApp\test_basic_functionality.py", line 145, in <module>
+    asyncio.run(main())
+  File "C:\Users\Sachin\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py", line 194, in run
+    return runner.run(main)
+  File "C:\Users\Sachin\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+  File "C:\Users\Sachin\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py", line 674, in run_until_complete
+    self.run_forever()
+  File "C:\Users\Sachin\AppData\Local\Programs\Python\Python312\Lib\asyncio\windows_events.py", line 322, in run_forever
+    super().run_forever()
+  File "C:\Users\Sachin\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py", line 641, in run_forever
+    self._run_once()
+  File "C:\Users\Sachin\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py", line 1986, in _run_once
+    handle._run()
+  File "C:\Users\Sachin\AppData\Local\Programs\Python\Python312\Lib\asyncio\events.py", line 88, in _run
+    self._context.run(self._callback, *self._args)
+  File "D:\Testing things\SurrDas\SurrDas-TheRiyazApp\test_basic_functionality.py", line 118, in main
+    result = await test_func()
+  File "D:\Testing things\SurrDas\SurrDas-TheRiyazApp\test_basic_functionality.py", line 97, in test_configuration
+    logger.info("Configuration test passed \u2713")
+Message: 'Configuration test passed \u2713'
+Arguments: ()
+
+2026-02-02 17:41:44 - riyaz_tracker.server.runner - INFO - run_server.py:85 - Starting Riyaz Tracker development server...
+2026-02-02 17:41:44 - riyaz_tracker.server.runner - INFO - run_server.py:22 - Initializing database...
+2026-02-02 17:41:45 - riyaz_tracker.scripts.init_db - INFO - init_db.py:143 - Starting database initialization...
+2026-02-02 17:41:45 - riyaz_tracker.scripts.init_db - INFO - init_db.py:23 - Creating database schema...
+2026-02-02 17:41:45 - riyaz_tracker.scripts.init_db - INFO - init_db.py:25 - Database schema created successfully
+2026-02-02 17:41:45 - riyaz_tracker.scripts.init_db - INFO - init_db.py:30 - Populating raga reference data...
+2026-02-02 17:41:45 - riyaz_tracker.scripts.init_db - INFO - init_db.py:112 - Raga Yaman already exists, skipping
+2026-02-02 17:41:45 - riyaz_tracker.scripts.init_db - INFO - init_db.py:112 - Raga Bhairav already exists, skipping
+2026-02-02 17:41:45 - riyaz_tracker.scripts.init_db - INFO - init_db.py:112 - Raga Bhimpalasi already exists, skipping
+2026-02-02 17:41:45 - riyaz_tracker.scripts.init_db - INFO - init_db.py:112 - Raga Todi already exists, skipping
+2026-02-02 17:41:45 - riyaz_tracker.scripts.init_db - INFO - init_db.py:112 - Raga Malkauns already exists, skipping
+2026-02-02 17:41:45 - riyaz_tracker.scripts.init_db - INFO - init_db.py:114 - Raga reference data populated successfully
+2026-02-02 17:41:45 - riyaz_tracker.scripts.init_db - INFO - init_db.py:119 - Creating default user profile...
+2026-02-02 17:41:45 - riyaz_tracker.scripts.init_db - INFO - init_db.py:135 - User profile already exists, skipping
+2026-02-02 17:41:45 - riyaz_tracker.scripts.init_db - INFO - init_db.py:137 - User profile setup completed
+2026-02-02 17:41:45 - riyaz_tracker.scripts.init_db - INFO - init_db.py:157 - Database initialization completed successfully
+2026-02-02 17:41:45 - riyaz_tracker.server.runner - INFO - run_server.py:30 - Database initialization completed
+2026-02-02 17:41:45 - riyaz_tracker.server.runner - INFO - run_server.py:32 - Init output: Database engine created: sqlite:///./data/database/riyaz_tracker.db
+17:41:45 - INFO - Starting database initialization...
+17:41:45 - INFO - Creating database schema...
+17:41:45 - INFO - Database schema created successfully
+17:41:45 - INFO - Populating raga reference data...
+17:41:45 - INFO - Raga Yaman already exists, skipping
+17:41:45 - INFO - Raga Bhairav already exists, skipping
+17:41:45 - INFO - Raga Bhimpalasi already exists, skipping
+17:41:45 - INFO - Raga Todi already exists, skipping
+17:41:45 - INFO - Raga Malkauns already exists, skipping
+17:41:45 - INFO - Raga reference data populated successfully
+17:41:45 - INFO - Creating default user profile...
+17:41:45 - INFO - User profile already exists, skipping
+17:41:45 - INFO - User profile setup completed
+17:41:45 - INFO - Database initialization completed successfully
+
+2026-02-02 17:41:45 - riyaz_tracker.server.runner - INFO - run_server.py:43 - Running basic functionality tests...
+2026-02-02 17:41:46 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:107 - Starting basic functionality tests...
+2026-02-02 17:41:46 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:117 - 
+--- Running Configuration Test ---
+2026-02-02 17:41:46 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:73 - Testing configuration...
+2026-02-02 17:41:46 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:77 - App name: Riyaz Tracker
+2026-02-02 17:41:46 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:78 - App version: 1.0.0
+2026-02-02 17:41:46 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:79 - Database URL: sqlite:///./data/database/riyaz_tracker.db
+2026-02-02 17:41:46 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:80 - Data root: data
+2026-02-02 17:41:46 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:97 - Configuration test passed ✓
+2026-02-02 17:41:46 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:117 - 
+--- Running Database Operations Test ---
+2026-02-02 17:41:46 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:26 - Testing database operations...
+2026-02-02 17:41:46 - riyaz_tracker.test.basic - ERROR - test_basic_functionality.py:67 - Database operations test failed: (sqlite3.OperationalError) table riyaz_sessions has no column named schema_version
+[SQL: INSERT INTO riyaz_sessions (session_id, date, start_time, end_time, total_duration_minutes, active_singing_duration_minutes, primary_raga, reference_sa, tempo_range_min, tempo_range_max, saptak_focus, time_of_day, physical_state, mental_focus, practice_location, duration_minutes, raga, practice_type, reference_sa_hz, self_assessed_quality, fatigue_level, mood, notes, goals_for_session, achievements_noted, challenges_faced, audio_file_path, audio_quality_score, analysis_completed, analysis_version, schema_version) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) RETURNING created_at, updated_at]
+[parameters: ('4dc7b5ff-6069-4180-86e9-8def26266a5e', '2026-02-02', '2026-02-02 17:41:46.109537', None, None, None, None, None, None, None, None, None, None, None, None, 45, 'Yaman', <PracticeType.AKAR: 'akar'>, None, 4, 2, None, 'Test session for system verification', None, None, None, None, None, 0, None, 1)]
+(Background on this error at: https://sqlalche.me/e/20/e3q8)
+2026-02-02 17:41:46 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:122 - 
+--- Test Results Summary ---
+2026-02-02 17:41:46 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:128 - Configuration: PASSED
+2026-02-02 17:41:46 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:128 - Database Operations: FAILED
+2026-02-02 17:41:46 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:134 - 
+Total: 2 tests, 1 passed, 1 failed
+2026-02-02 17:41:46 - riyaz_tracker.test.basic - ERROR - test_basic_functionality.py:137 - Some tests failed!
+2026-02-02 17:41:46 - riyaz_tracker.server.runner - ERROR - run_server.py:55 - Basic functionality tests failed: Command '['C:\\Users\\Sachin\\AppData\\Local\\Programs\\Python\\Python312\\python.exe', 'test_basic_functionality.py']' returned non-zero exit status 1.
+2026-02-02 17:41:46 - riyaz_tracker.server.runner - ERROR - run_server.py:57 - Error output: --- Logging error ---
+Traceback (most recent call last):
+  File "C:\Users\Sachin\AppData\Local\Programs\Python\Python312\Lib\logging\__init__.py", line 1163, in emit
+    stream.write(msg + self.terminator)
+  File "C:\Users\Sachin\AppData\Local\Programs\Python\Python312\Lib\encodings\cp1252.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeEncodeError: 'charmap' codec can't encode character '\u2713' in position 44: character maps to <undefined>
+Call stack:
+  File "D:\Testing things\SurrDas\SurrDas-TheRiyazApp\test_basic_functionality.py", line 145, in <module>
+    asyncio.run(main())
+  File "C:\Users\Sachin\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py", line 194, in run
+    return runner.run(main)
+  File "C:\Users\Sachin\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+  File "C:\Users\Sachin\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py", line 674, in run_until_complete
+    self.run_forever()
+  File "C:\Users\Sachin\AppData\Local\Programs\Python\Python312\Lib\asyncio\windows_events.py", line 322, in run_forever
+    super().run_forever()
+  File "C:\Users\Sachin\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py", line 641, in run_forever
+    self._run_once()
+  File "C:\Users\Sachin\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py", line 1986, in _run_once
+    handle._run()
+  File "C:\Users\Sachin\AppData\Local\Programs\Python\Python312\Lib\asyncio\events.py", line 88, in _run
+    self._context.run(self._callback, *self._args)
+  File "D:\Testing things\SurrDas\SurrDas-TheRiyazApp\test_basic_functionality.py", line 118, in main
+    result = await test_func()
+  File "D:\Testing things\SurrDas\SurrDas-TheRiyazApp\test_basic_functionality.py", line 97, in test_configuration
+    logger.info("Configuration test passed \u2713")
+Message: 'Configuration test passed \u2713'
+Arguments: ()
+
+2026-02-02 17:55:02 - riyaz_tracker.server.runner - INFO - run_server.py:85 - Starting Riyaz Tracker development server...
+2026-02-02 17:55:02 - riyaz_tracker.server.runner - INFO - run_server.py:22 - Initializing database...
+2026-02-02 17:55:03 - riyaz_tracker.scripts.init_db - INFO - init_db.py:143 - Starting database initialization...
+2026-02-02 17:55:03 - riyaz_tracker.scripts.init_db - INFO - init_db.py:23 - Creating database schema...
+2026-02-02 17:55:03 - riyaz_tracker.scripts.init_db - INFO - init_db.py:25 - Database schema created successfully
+2026-02-02 17:55:03 - riyaz_tracker.scripts.init_db - INFO - init_db.py:30 - Populating raga reference data...
+2026-02-02 17:55:03 - riyaz_tracker.scripts.init_db - INFO - init_db.py:112 - Raga Yaman already exists, skipping
+2026-02-02 17:55:03 - riyaz_tracker.scripts.init_db - INFO - init_db.py:112 - Raga Bhairav already exists, skipping
+2026-02-02 17:55:03 - riyaz_tracker.scripts.init_db - INFO - init_db.py:112 - Raga Bhimpalasi already exists, skipping
+2026-02-02 17:55:03 - riyaz_tracker.scripts.init_db - INFO - init_db.py:112 - Raga Todi already exists, skipping
+2026-02-02 17:55:03 - riyaz_tracker.scripts.init_db - INFO - init_db.py:112 - Raga Malkauns already exists, skipping
+2026-02-02 17:55:03 - riyaz_tracker.scripts.init_db - INFO - init_db.py:114 - Raga reference data populated successfully
+2026-02-02 17:55:03 - riyaz_tracker.scripts.init_db - INFO - init_db.py:119 - Creating default user profile...
+2026-02-02 17:55:03 - riyaz_tracker.scripts.init_db - INFO - init_db.py:135 - User profile already exists, skipping
+2026-02-02 17:55:03 - riyaz_tracker.scripts.init_db - INFO - init_db.py:137 - User profile setup completed
+2026-02-02 17:55:03 - riyaz_tracker.scripts.init_db - INFO - init_db.py:157 - Database initialization completed successfully
+2026-02-02 17:55:03 - riyaz_tracker.server.runner - INFO - run_server.py:30 - Database initialization completed
+2026-02-02 17:55:03 - riyaz_tracker.server.runner - INFO - run_server.py:32 - Init output: Database engine created: sqlite:///./data/database/riyaz_tracker.db
+17:55:03 - INFO - Starting database initialization...
+17:55:03 - INFO - Creating database schema...
+17:55:03 - INFO - Database schema created successfully
+17:55:03 - INFO - Populating raga reference data...
+17:55:03 - INFO - Raga Yaman already exists, skipping
+17:55:03 - INFO - Raga Bhairav already exists, skipping
+17:55:03 - INFO - Raga Bhimpalasi already exists, skipping
+17:55:03 - INFO - Raga Todi already exists, skipping
+17:55:03 - INFO - Raga Malkauns already exists, skipping
+17:55:03 - INFO - Raga reference data populated successfully
+17:55:03 - INFO - Creating default user profile...
+17:55:03 - INFO - User profile already exists, skipping
+17:55:03 - INFO - User profile setup completed
+17:55:03 - INFO - Database initialization completed successfully
+
+2026-02-02 17:55:03 - riyaz_tracker.server.runner - INFO - run_server.py:43 - Running basic functionality tests...
+2026-02-02 17:55:04 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:107 - Starting basic functionality tests...
+2026-02-02 17:55:04 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:117 - 
+--- Running Configuration Test ---
+2026-02-02 17:55:04 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:73 - Testing configuration...
+2026-02-02 17:55:04 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:77 - App name: Riyaz Tracker
+2026-02-02 17:55:04 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:78 - App version: 1.0.0
+2026-02-02 17:55:04 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:79 - Database URL: sqlite:///./data/database/riyaz_tracker.db
+2026-02-02 17:55:04 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:80 - Data root: data
+2026-02-02 17:55:04 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:97 - Configuration test passed ✓
+2026-02-02 17:55:04 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:117 - 
+--- Running Database Operations Test ---
+2026-02-02 17:55:04 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:26 - Testing database operations...
+2026-02-02 17:55:04 - riyaz_tracker.test.basic - ERROR - test_basic_functionality.py:67 - Database operations test failed: (sqlite3.OperationalError) table riyaz_sessions has no column named schema_version
+[SQL: INSERT INTO riyaz_sessions (session_id, date, start_time, end_time, total_duration_minutes, active_singing_duration_minutes, primary_raga, reference_sa, tempo_range_min, tempo_range_max, saptak_focus, time_of_day, physical_state, mental_focus, practice_location, duration_minutes, raga, practice_type, reference_sa_hz, self_assessed_quality, fatigue_level, mood, notes, goals_for_session, achievements_noted, challenges_faced, audio_file_path, audio_quality_score, analysis_completed, analysis_version, schema_version) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) RETURNING created_at, updated_at]
+[parameters: ('2923e909-5563-4b7a-9426-a4bb7d517935', '2026-02-02', '2026-02-02 17:55:04.177328', None, None, None, None, None, None, None, None, None, None, None, None, 45, 'Yaman', <PracticeType.AKAR: 'akar'>, None, 4, 2, None, 'Test session for system verification', None, None, None, None, None, 0, None, 1)]
+(Background on this error at: https://sqlalche.me/e/20/e3q8)
+2026-02-02 17:55:04 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:122 - 
+--- Test Results Summary ---
+2026-02-02 17:55:04 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:128 - Configuration: PASSED
+2026-02-02 17:55:04 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:128 - Database Operations: FAILED
+2026-02-02 17:55:04 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:134 - 
+Total: 2 tests, 1 passed, 1 failed
+2026-02-02 17:55:04 - riyaz_tracker.test.basic - ERROR - test_basic_functionality.py:137 - Some tests failed!
+2026-02-02 17:55:04 - riyaz_tracker.server.runner - ERROR - run_server.py:55 - Basic functionality tests failed: Command '['C:\\Users\\Sachin\\AppData\\Local\\Programs\\Python\\Python312\\python.exe', 'test_basic_functionality.py']' returned non-zero exit status 1.
+2026-02-02 17:55:04 - riyaz_tracker.server.runner - ERROR - run_server.py:57 - Error output: --- Logging error ---
+Traceback (most recent call last):
+  File "C:\Users\Sachin\AppData\Local\Programs\Python\Python312\Lib\logging\__init__.py", line 1163, in emit
+    stream.write(msg + self.terminator)
+  File "C:\Users\Sachin\AppData\Local\Programs\Python\Python312\Lib\encodings\cp1252.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeEncodeError: 'charmap' codec can't encode character '\u2713' in position 44: character maps to <undefined>
+Call stack:
+  File "D:\Testing things\SurrDas\SurrDas-TheRiyazApp\test_basic_functionality.py", line 145, in <module>
+    asyncio.run(main())
+  File "C:\Users\Sachin\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py", line 194, in run
+    return runner.run(main)
+  File "C:\Users\Sachin\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+  File "C:\Users\Sachin\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py", line 674, in run_until_complete
+    self.run_forever()
+  File "C:\Users\Sachin\AppData\Local\Programs\Python\Python312\Lib\asyncio\windows_events.py", line 322, in run_forever
+    super().run_forever()
+  File "C:\Users\Sachin\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py", line 641, in run_forever
+    self._run_once()
+  File "C:\Users\Sachin\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py", line 1986, in _run_once
+    handle._run()
+  File "C:\Users\Sachin\AppData\Local\Programs\Python\Python312\Lib\asyncio\events.py", line 88, in _run
+    self._context.run(self._callback, *self._args)
+  File "D:\Testing things\SurrDas\SurrDas-TheRiyazApp\test_basic_functionality.py", line 118, in main
+    result = await test_func()
+  File "D:\Testing things\SurrDas\SurrDas-TheRiyazApp\test_basic_functionality.py", line 97, in test_configuration
+    logger.info("Configuration test passed \u2713")
+Message: 'Configuration test passed \u2713'
+Arguments: ()
+
+2026-02-02 18:04:18 - riyaz_tracker.server.runner - INFO - run_server.py:85 - Starting Riyaz Tracker development server...
+2026-02-02 18:04:18 - riyaz_tracker.server.runner - INFO - run_server.py:22 - Initializing database...
+2026-02-02 18:04:19 - riyaz_tracker.scripts.init_db - INFO - init_db.py:143 - Starting database initialization...
+2026-02-02 18:04:19 - riyaz_tracker.scripts.init_db - INFO - init_db.py:23 - Creating database schema...
+2026-02-02 18:04:19 - riyaz_tracker.scripts.init_db - INFO - init_db.py:25 - Database schema created successfully
+2026-02-02 18:04:19 - riyaz_tracker.scripts.init_db - INFO - init_db.py:30 - Populating raga reference data...
+2026-02-02 18:04:19 - riyaz_tracker.scripts.init_db - INFO - init_db.py:112 - Raga Yaman already exists, skipping
+2026-02-02 18:04:19 - riyaz_tracker.scripts.init_db - INFO - init_db.py:112 - Raga Bhairav already exists, skipping
+2026-02-02 18:04:19 - riyaz_tracker.scripts.init_db - INFO - init_db.py:112 - Raga Bhimpalasi already exists, skipping
+2026-02-02 18:04:19 - riyaz_tracker.scripts.init_db - INFO - init_db.py:112 - Raga Todi already exists, skipping
+2026-02-02 18:04:19 - riyaz_tracker.scripts.init_db - INFO - init_db.py:112 - Raga Malkauns already exists, skipping
+2026-02-02 18:04:19 - riyaz_tracker.scripts.init_db - INFO - init_db.py:114 - Raga reference data populated successfully
+2026-02-02 18:04:19 - riyaz_tracker.scripts.init_db - INFO - init_db.py:119 - Creating default user profile...
+2026-02-02 18:04:19 - riyaz_tracker.scripts.init_db - INFO - init_db.py:135 - User profile already exists, skipping
+2026-02-02 18:04:19 - riyaz_tracker.scripts.init_db - INFO - init_db.py:137 - User profile setup completed
+2026-02-02 18:04:19 - riyaz_tracker.scripts.init_db - INFO - init_db.py:157 - Database initialization completed successfully
+2026-02-02 18:04:20 - riyaz_tracker.server.runner - INFO - run_server.py:30 - Database initialization completed
+2026-02-02 18:04:20 - riyaz_tracker.server.runner - INFO - run_server.py:32 - Init output: Database engine created: sqlite:///./data/database/riyaz_tracker.db
+18:04:19 - INFO - Starting database initialization...
+18:04:19 - INFO - Creating database schema...
+18:04:19 - INFO - Database schema created successfully
+18:04:19 - INFO - Populating raga reference data...
+18:04:19 - INFO - Raga Yaman already exists, skipping
+18:04:19 - INFO - Raga Bhairav already exists, skipping
+18:04:19 - INFO - Raga Bhimpalasi already exists, skipping
+18:04:19 - INFO - Raga Todi already exists, skipping
+18:04:19 - INFO - Raga Malkauns already exists, skipping
+18:04:19 - INFO - Raga reference data populated successfully
+18:04:19 - INFO - Creating default user profile...
+18:04:19 - INFO - User profile already exists, skipping
+18:04:19 - INFO - User profile setup completed
+18:04:19 - INFO - Database initialization completed successfully
+
+2026-02-02 18:04:20 - riyaz_tracker.server.runner - INFO - run_server.py:43 - Running basic functionality tests...
+2026-02-02 18:04:20 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:107 - Starting basic functionality tests...
+2026-02-02 18:04:20 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:117 - 
+--- Running Configuration Test ---
+2026-02-02 18:04:20 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:73 - Testing configuration...
+2026-02-02 18:04:20 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:77 - App name: Riyaz Tracker
+2026-02-02 18:04:20 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:78 - App version: 1.0.0
+2026-02-02 18:04:20 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:79 - Database URL: sqlite:///./data/database/riyaz_tracker.db
+2026-02-02 18:04:20 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:80 - Data root: data
+2026-02-02 18:04:20 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:97 - Configuration test passed ✓
+2026-02-02 18:04:20 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:117 - 
+--- Running Database Operations Test ---
+2026-02-02 18:04:20 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:26 - Testing database operations...
+2026-02-02 18:04:20 - riyaz_tracker.test.basic - ERROR - test_basic_functionality.py:67 - Database operations test failed: (sqlite3.OperationalError) table riyaz_sessions has no column named schema_version
+[SQL: INSERT INTO riyaz_sessions (session_id, date, start_time, end_time, total_duration_minutes, active_singing_duration_minutes, primary_raga, reference_sa, tempo_range_min, tempo_range_max, saptak_focus, time_of_day, physical_state, mental_focus, practice_location, duration_minutes, raga, practice_type, reference_sa_hz, self_assessed_quality, fatigue_level, mood, notes, goals_for_session, achievements_noted, challenges_faced, audio_file_path, audio_quality_score, analysis_completed, analysis_version, schema_version) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) RETURNING created_at, updated_at]
+[parameters: ('498d6a1f-f6bb-45df-8782-9661cb4f1f2c', '2026-02-02', '2026-02-02 18:04:20.975385', None, None, None, None, None, None, None, None, None, None, None, None, 45, 'Yaman', <PracticeType.AKAR: 'akar'>, None, 4, 2, None, 'Test session for system verification', None, None, None, None, None, 0, None, 1)]
+(Background on this error at: https://sqlalche.me/e/20/e3q8)
+2026-02-02 18:04:20 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:122 - 
+--- Test Results Summary ---
+2026-02-02 18:04:20 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:128 - Configuration: PASSED
+2026-02-02 18:04:20 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:128 - Database Operations: FAILED
+2026-02-02 18:04:20 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:134 - 
+Total: 2 tests, 1 passed, 1 failed
+2026-02-02 18:04:20 - riyaz_tracker.test.basic - ERROR - test_basic_functionality.py:137 - Some tests failed!
+2026-02-02 18:04:21 - riyaz_tracker.server.runner - ERROR - run_server.py:55 - Basic functionality tests failed: Command '['C:\\Users\\Sachin\\AppData\\Local\\Programs\\Python\\Python312\\python.exe', 'test_basic_functionality.py']' returned non-zero exit status 1.
+2026-02-02 18:04:21 - riyaz_tracker.server.runner - ERROR - run_server.py:57 - Error output: --- Logging error ---
+Traceback (most recent call last):
+  File "C:\Users\Sachin\AppData\Local\Programs\Python\Python312\Lib\logging\__init__.py", line 1163, in emit
+    stream.write(msg + self.terminator)
+  File "C:\Users\Sachin\AppData\Local\Programs\Python\Python312\Lib\encodings\cp1252.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeEncodeError: 'charmap' codec can't encode character '\u2713' in position 44: character maps to <undefined>
+Call stack:
+  File "D:\Testing things\SurrDas\SurrDas-TheRiyazApp\test_basic_functionality.py", line 145, in <module>
+    asyncio.run(main())
+  File "C:\Users\Sachin\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py", line 194, in run
+    return runner.run(main)
+  File "C:\Users\Sachin\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+  File "C:\Users\Sachin\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py", line 674, in run_until_complete
+    self.run_forever()
+  File "C:\Users\Sachin\AppData\Local\Programs\Python\Python312\Lib\asyncio\windows_events.py", line 322, in run_forever
+    super().run_forever()
+  File "C:\Users\Sachin\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py", line 641, in run_forever
+    self._run_once()
+  File "C:\Users\Sachin\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py", line 1986, in _run_once
+    handle._run()
+  File "C:\Users\Sachin\AppData\Local\Programs\Python\Python312\Lib\asyncio\events.py", line 88, in _run
+    self._context.run(self._callback, *self._args)
+  File "D:\Testing things\SurrDas\SurrDas-TheRiyazApp\test_basic_functionality.py", line 118, in main
+    result = await test_func()
+  File "D:\Testing things\SurrDas\SurrDas-TheRiyazApp\test_basic_functionality.py", line 97, in test_configuration
+    logger.info("Configuration test passed \u2713")
+Message: 'Configuration test passed \u2713'
+Arguments: ()
+
+2026-02-02 18:07:33 - riyaz_tracker.server.runner - INFO - run_server.py:85 - Starting Riyaz Tracker development server...
+2026-02-02 18:07:33 - riyaz_tracker.server.runner - INFO - run_server.py:22 - Initializing database...
+2026-02-02 18:07:34 - riyaz_tracker.scripts.init_db - INFO - init_db.py:143 - Starting database initialization...
+2026-02-02 18:07:34 - riyaz_tracker.scripts.init_db - INFO - init_db.py:23 - Creating database schema...
+2026-02-02 18:07:34 - riyaz_tracker.scripts.init_db - INFO - init_db.py:25 - Database schema created successfully
+2026-02-02 18:07:34 - riyaz_tracker.scripts.init_db - INFO - init_db.py:30 - Populating raga reference data...
+2026-02-02 18:07:34 - riyaz_tracker.scripts.init_db - INFO - init_db.py:112 - Raga Yaman already exists, skipping
+2026-02-02 18:07:34 - riyaz_tracker.scripts.init_db - INFO - init_db.py:112 - Raga Bhairav already exists, skipping
+2026-02-02 18:07:34 - riyaz_tracker.scripts.init_db - INFO - init_db.py:112 - Raga Bhimpalasi already exists, skipping
+2026-02-02 18:07:34 - riyaz_tracker.scripts.init_db - INFO - init_db.py:112 - Raga Todi already exists, skipping
+2026-02-02 18:07:34 - riyaz_tracker.scripts.init_db - INFO - init_db.py:112 - Raga Malkauns already exists, skipping
+2026-02-02 18:07:34 - riyaz_tracker.scripts.init_db - INFO - init_db.py:114 - Raga reference data populated successfully
+2026-02-02 18:07:34 - riyaz_tracker.scripts.init_db - INFO - init_db.py:119 - Creating default user profile...
+2026-02-02 18:07:34 - riyaz_tracker.scripts.init_db - INFO - init_db.py:135 - User profile already exists, skipping
+2026-02-02 18:07:34 - riyaz_tracker.scripts.init_db - INFO - init_db.py:137 - User profile setup completed
+2026-02-02 18:07:34 - riyaz_tracker.scripts.init_db - INFO - init_db.py:157 - Database initialization completed successfully
+2026-02-02 18:07:34 - riyaz_tracker.server.runner - INFO - run_server.py:30 - Database initialization completed
+2026-02-02 18:07:34 - riyaz_tracker.server.runner - INFO - run_server.py:32 - Init output: Database engine created: sqlite:///./data/database/riyaz_tracker.db
+18:07:34 - INFO - Starting database initialization...
+18:07:34 - INFO - Creating database schema...
+18:07:34 - INFO - Database schema created successfully
+18:07:34 - INFO - Populating raga reference data...
+18:07:34 - INFO - Raga Yaman already exists, skipping
+18:07:34 - INFO - Raga Bhairav already exists, skipping
+18:07:34 - INFO - Raga Bhimpalasi already exists, skipping
+18:07:34 - INFO - Raga Todi already exists, skipping
+18:07:34 - INFO - Raga Malkauns already exists, skipping
+18:07:34 - INFO - Raga reference data populated successfully
+18:07:34 - INFO - Creating default user profile...
+18:07:34 - INFO - User profile already exists, skipping
+18:07:34 - INFO - User profile setup completed
+18:07:34 - INFO - Database initialization completed successfully
+
+2026-02-02 18:07:34 - riyaz_tracker.server.runner - INFO - run_server.py:43 - Running basic functionality tests...
+2026-02-02 18:07:35 - riyaz_tracker.server.runner - ERROR - run_server.py:55 - Basic functionality tests failed: Command '['C:\\Users\\Sachin\\AppData\\Local\\Programs\\Python\\Python312\\python.exe', 'test_basic_functionality.py']' returned non-zero exit status 1.
+2026-02-02 18:07:35 - riyaz_tracker.server.runner - ERROR - run_server.py:57 - Error output: Traceback (most recent call last):
+  File "D:\Testing things\SurrDas\SurrDas-TheRiyazApp\test_basic_functionality.py", line 19, in <module>
+    from backend.app.database.models import PracticeType
+ImportError: cannot import name 'PracticeType' from 'backend.app.database.models' (D:\Testing things\SurrDas\SurrDas-TheRiyazApp\backend\app\database\models.py)
+
+2026-02-02 18:08:23 - riyaz_tracker.server.runner - INFO - run_server.py:85 - Starting Riyaz Tracker development server...
+2026-02-02 18:08:23 - riyaz_tracker.server.runner - INFO - run_server.py:22 - Initializing database...
+2026-02-02 18:08:24 - riyaz_tracker.scripts.init_db - INFO - init_db.py:143 - Starting database initialization...
+2026-02-02 18:08:24 - riyaz_tracker.scripts.init_db - INFO - init_db.py:23 - Creating database schema...
+2026-02-02 18:08:24 - riyaz_tracker.scripts.init_db - INFO - init_db.py:25 - Database schema created successfully
+2026-02-02 18:08:24 - riyaz_tracker.scripts.init_db - INFO - init_db.py:30 - Populating raga reference data...
+2026-02-02 18:08:24 - riyaz_tracker.scripts.init_db - INFO - init_db.py:112 - Raga Yaman already exists, skipping
+2026-02-02 18:08:24 - riyaz_tracker.scripts.init_db - INFO - init_db.py:112 - Raga Bhairav already exists, skipping
+2026-02-02 18:08:24 - riyaz_tracker.scripts.init_db - INFO - init_db.py:112 - Raga Bhimpalasi already exists, skipping
+2026-02-02 18:08:24 - riyaz_tracker.scripts.init_db - INFO - init_db.py:112 - Raga Todi already exists, skipping
+2026-02-02 18:08:24 - riyaz_tracker.scripts.init_db - INFO - init_db.py:112 - Raga Malkauns already exists, skipping
+2026-02-02 18:08:24 - riyaz_tracker.scripts.init_db - INFO - init_db.py:114 - Raga reference data populated successfully
+2026-02-02 18:08:24 - riyaz_tracker.scripts.init_db - INFO - init_db.py:119 - Creating default user profile...
+2026-02-02 18:08:24 - riyaz_tracker.scripts.init_db - INFO - init_db.py:135 - User profile already exists, skipping
+2026-02-02 18:08:24 - riyaz_tracker.scripts.init_db - INFO - init_db.py:137 - User profile setup completed
+2026-02-02 18:08:24 - riyaz_tracker.scripts.init_db - INFO - init_db.py:157 - Database initialization completed successfully
+2026-02-02 18:08:24 - riyaz_tracker.server.runner - INFO - run_server.py:30 - Database initialization completed
+2026-02-02 18:08:24 - riyaz_tracker.server.runner - INFO - run_server.py:32 - Init output: Database engine created: sqlite:///./data/database/riyaz_tracker.db
+18:08:24 - INFO - Starting database initialization...
+18:08:24 - INFO - Creating database schema...
+18:08:24 - INFO - Database schema created successfully
+18:08:24 - INFO - Populating raga reference data...
+18:08:24 - INFO - Raga Yaman already exists, skipping
+18:08:24 - INFO - Raga Bhairav already exists, skipping
+18:08:24 - INFO - Raga Bhimpalasi already exists, skipping
+18:08:24 - INFO - Raga Todi already exists, skipping
+18:08:24 - INFO - Raga Malkauns already exists, skipping
+18:08:24 - INFO - Raga reference data populated successfully
+18:08:24 - INFO - Creating default user profile...
+18:08:24 - INFO - User profile already exists, skipping
+18:08:24 - INFO - User profile setup completed
+18:08:24 - INFO - Database initialization completed successfully
+
+2026-02-02 18:08:24 - riyaz_tracker.server.runner - INFO - run_server.py:43 - Running basic functionality tests...
+2026-02-02 18:08:25 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:107 - Starting basic functionality tests...
+2026-02-02 18:08:25 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:117 - 
+--- Running Configuration Test ---
+2026-02-02 18:08:25 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:73 - Testing configuration...
+2026-02-02 18:08:25 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:77 - App name: Riyaz Tracker
+2026-02-02 18:08:25 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:78 - App version: 1.0.0
+2026-02-02 18:08:25 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:79 - Database URL: sqlite:///./data/database/riyaz_tracker.db
+2026-02-02 18:08:25 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:80 - Data root: data
+2026-02-02 18:08:25 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:97 - Configuration test passed ✓
+2026-02-02 18:08:25 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:117 - 
+--- Running Database Operations Test ---
+2026-02-02 18:08:25 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:26 - Testing database operations...
+2026-02-02 18:08:25 - riyaz_tracker.test.basic - ERROR - test_basic_functionality.py:67 - Database operations test failed: (sqlite3.OperationalError) table riyaz_sessions has no column named schema_version
+[SQL: INSERT INTO riyaz_sessions (session_id, date, start_time, end_time, total_duration_minutes, active_singing_duration_minutes, primary_raga, reference_sa, tempo_range_min, tempo_range_max, saptak_focus, time_of_day, physical_state, mental_focus, practice_location, duration_minutes, raga, practice_type, reference_sa_hz, self_assessed_quality, fatigue_level, mood, notes, goals_for_session, achievements_noted, challenges_faced, audio_file_path, audio_quality_score, analysis_completed, analysis_version, schema_version) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) RETURNING created_at, updated_at]
+[parameters: ('3b4594ba-1840-42ef-806f-ef9f0ccee9d1', '2026-02-02', '2026-02-02 18:08:25.592696', None, None, None, None, None, None, None, None, None, None, None, None, 45, 'Yaman', <PracticeType.AKAR: 'akar'>, None, 4, 2, None, 'Test session for system verification', None, None, None, None, None, 0, None, 1)]
+(Background on this error at: https://sqlalche.me/e/20/e3q8)
+2026-02-02 18:08:25 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:122 - 
+--- Test Results Summary ---
+2026-02-02 18:08:25 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:128 - Configuration: PASSED
+2026-02-02 18:08:25 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:128 - Database Operations: FAILED
+2026-02-02 18:08:25 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:134 - 
+Total: 2 tests, 1 passed, 1 failed
+2026-02-02 18:08:25 - riyaz_tracker.test.basic - ERROR - test_basic_functionality.py:137 - Some tests failed!
+2026-02-02 18:08:25 - riyaz_tracker.server.runner - ERROR - run_server.py:55 - Basic functionality tests failed: Command '['C:\\Users\\Sachin\\AppData\\Local\\Programs\\Python\\Python312\\python.exe', 'test_basic_functionality.py']' returned non-zero exit status 1.
+2026-02-02 18:08:25 - riyaz_tracker.server.runner - ERROR - run_server.py:57 - Error output: --- Logging error ---
+Traceback (most recent call last):
+  File "C:\Users\Sachin\AppData\Local\Programs\Python\Python312\Lib\logging\__init__.py", line 1163, in emit
+    stream.write(msg + self.terminator)
+  File "C:\Users\Sachin\AppData\Local\Programs\Python\Python312\Lib\encodings\cp1252.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeEncodeError: 'charmap' codec can't encode character '\u2713' in position 44: character maps to <undefined>
+Call stack:
+  File "D:\Testing things\SurrDas\SurrDas-TheRiyazApp\test_basic_functionality.py", line 145, in <module>
+    asyncio.run(main())
+  File "C:\Users\Sachin\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py", line 194, in run
+    return runner.run(main)
+  File "C:\Users\Sachin\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+  File "C:\Users\Sachin\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py", line 674, in run_until_complete
+    self.run_forever()
+  File "C:\Users\Sachin\AppData\Local\Programs\Python\Python312\Lib\asyncio\windows_events.py", line 322, in run_forever
+    super().run_forever()
+  File "C:\Users\Sachin\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py", line 641, in run_forever
+    self._run_once()
+  File "C:\Users\Sachin\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py", line 1986, in _run_once
+    handle._run()
+  File "C:\Users\Sachin\AppData\Local\Programs\Python\Python312\Lib\asyncio\events.py", line 88, in _run
+    self._context.run(self._callback, *self._args)
+  File "D:\Testing things\SurrDas\SurrDas-TheRiyazApp\test_basic_functionality.py", line 118, in main
+    result = await test_func()
+  File "D:\Testing things\SurrDas\SurrDas-TheRiyazApp\test_basic_functionality.py", line 97, in test_configuration
+    logger.info("Configuration test passed \u2713")
+Message: 'Configuration test passed \u2713'
+Arguments: ()
+
+2026-02-02 18:08:58 - riyaz_tracker.server.runner - INFO - run_server.py:85 - Starting Riyaz Tracker development server...
+2026-02-02 18:08:58 - riyaz_tracker.server.runner - INFO - run_server.py:22 - Initializing database...
+2026-02-02 18:08:59 - riyaz_tracker.scripts.init_db - INFO - init_db.py:143 - Starting database initialization...
+2026-02-02 18:08:59 - riyaz_tracker.scripts.init_db - INFO - init_db.py:23 - Creating database schema...
+2026-02-02 18:08:59 - riyaz_tracker.scripts.init_db - INFO - init_db.py:25 - Database schema created successfully
+2026-02-02 18:08:59 - riyaz_tracker.scripts.init_db - INFO - init_db.py:30 - Populating raga reference data...
+2026-02-02 18:08:59 - riyaz_tracker.scripts.init_db - INFO - init_db.py:112 - Raga Yaman already exists, skipping
+2026-02-02 18:08:59 - riyaz_tracker.scripts.init_db - INFO - init_db.py:112 - Raga Bhairav already exists, skipping
+2026-02-02 18:08:59 - riyaz_tracker.scripts.init_db - INFO - init_db.py:112 - Raga Bhimpalasi already exists, skipping
+2026-02-02 18:08:59 - riyaz_tracker.scripts.init_db - INFO - init_db.py:112 - Raga Todi already exists, skipping
+2026-02-02 18:08:59 - riyaz_tracker.scripts.init_db - INFO - init_db.py:112 - Raga Malkauns already exists, skipping
+2026-02-02 18:08:59 - riyaz_tracker.scripts.init_db - INFO - init_db.py:114 - Raga reference data populated successfully
+2026-02-02 18:08:59 - riyaz_tracker.scripts.init_db - INFO - init_db.py:119 - Creating default user profile...
+2026-02-02 18:08:59 - riyaz_tracker.scripts.init_db - INFO - init_db.py:135 - User profile already exists, skipping
+2026-02-02 18:08:59 - riyaz_tracker.scripts.init_db - INFO - init_db.py:137 - User profile setup completed
+2026-02-02 18:08:59 - riyaz_tracker.scripts.init_db - INFO - init_db.py:157 - Database initialization completed successfully
+2026-02-02 18:08:59 - riyaz_tracker.server.runner - INFO - run_server.py:30 - Database initialization completed
+2026-02-02 18:08:59 - riyaz_tracker.server.runner - INFO - run_server.py:32 - Init output: Database engine created: sqlite:///./data/database/riyaz_tracker.db
+18:08:59 - INFO - Starting database initialization...
+18:08:59 - INFO - Creating database schema...
+18:08:59 - INFO - Database schema created successfully
+18:08:59 - INFO - Populating raga reference data...
+18:08:59 - INFO - Raga Yaman already exists, skipping
+18:08:59 - INFO - Raga Bhairav already exists, skipping
+18:08:59 - INFO - Raga Bhimpalasi already exists, skipping
+18:08:59 - INFO - Raga Todi already exists, skipping
+18:08:59 - INFO - Raga Malkauns already exists, skipping
+18:08:59 - INFO - Raga reference data populated successfully
+18:08:59 - INFO - Creating default user profile...
+18:08:59 - INFO - User profile already exists, skipping
+18:08:59 - INFO - User profile setup completed
+18:08:59 - INFO - Database initialization completed successfully
+
+2026-02-02 18:08:59 - riyaz_tracker.server.runner - INFO - run_server.py:43 - Running basic functionality tests...
+2026-02-02 18:09:00 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:107 - Starting basic functionality tests...
+2026-02-02 18:09:00 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:117 - 
+--- Running Configuration Test ---
+2026-02-02 18:09:00 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:73 - Testing configuration...
+2026-02-02 18:09:00 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:77 - App name: Riyaz Tracker
+2026-02-02 18:09:00 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:78 - App version: 1.0.0
+2026-02-02 18:09:00 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:79 - Database URL: sqlite:///./data/database/riyaz_tracker.db
+2026-02-02 18:09:00 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:80 - Data root: data
+2026-02-02 18:09:00 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:97 - Configuration test passed
+2026-02-02 18:09:00 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:117 - 
+--- Running Database Operations Test ---
+2026-02-02 18:09:00 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:26 - Testing database operations...
+2026-02-02 18:09:00 - riyaz_tracker.test.basic - ERROR - test_basic_functionality.py:67 - Database operations test failed: (sqlite3.OperationalError) table riyaz_sessions has no column named schema_version
+[SQL: INSERT INTO riyaz_sessions (session_id, date, start_time, end_time, total_duration_minutes, active_singing_duration_minutes, primary_raga, reference_sa, tempo_range_min, tempo_range_max, saptak_focus, time_of_day, physical_state, mental_focus, practice_location, duration_minutes, raga, practice_type, reference_sa_hz, self_assessed_quality, fatigue_level, mood, notes, goals_for_session, achievements_noted, challenges_faced, audio_file_path, audio_quality_score, analysis_completed, analysis_version, schema_version) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) RETURNING created_at, updated_at]
+[parameters: ('f8e8d50e-d69a-4e80-aadf-1d96e9135868', '2026-02-02', '2026-02-02 18:09:00.513094', None, None, None, None, None, None, None, None, None, None, None, None, 45, 'Yaman', <PracticeType.AKAR: 'akar'>, None, 4, 2, None, 'Test session for system verification', None, None, None, None, None, 0, None, 1)]
+(Background on this error at: https://sqlalche.me/e/20/e3q8)
+2026-02-02 18:09:00 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:122 - 
+--- Test Results Summary ---
+2026-02-02 18:09:00 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:128 - Configuration: PASSED
+2026-02-02 18:09:00 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:128 - Database Operations: FAILED
+2026-02-02 18:09:00 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:134 - 
+Total: 2 tests, 1 passed, 1 failed
+2026-02-02 18:09:00 - riyaz_tracker.test.basic - ERROR - test_basic_functionality.py:137 - Some tests failed!
+2026-02-02 18:09:00 - riyaz_tracker.server.runner - ERROR - run_server.py:55 - Basic functionality tests failed: Command '['C:\\Users\\Sachin\\AppData\\Local\\Programs\\Python\\Python312\\python.exe', 'test_basic_functionality.py']' returned non-zero exit status 1.
+2026-02-02 18:09:08 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:107 - Starting basic functionality tests...
+2026-02-02 18:09:08 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:117 - 
+--- Running Configuration Test ---
+2026-02-02 18:09:08 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:73 - Testing configuration...
+2026-02-02 18:09:08 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:77 - App name: Riyaz Tracker
+2026-02-02 18:09:08 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:78 - App version: 1.0.0
+2026-02-02 18:09:08 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:79 - Database URL: sqlite:///./data/database/riyaz_tracker.db
+2026-02-02 18:09:08 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:80 - Data root: data
+2026-02-02 18:09:08 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:97 - Configuration test passed
+2026-02-02 18:09:08 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:117 - 
+--- Running Database Operations Test ---
+2026-02-02 18:09:08 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:26 - Testing database operations...
+2026-02-02 18:09:08 - riyaz_tracker.test.basic - ERROR - test_basic_functionality.py:67 - Database operations test failed: (sqlite3.OperationalError) table riyaz_sessions has no column named schema_version
+[SQL: INSERT INTO riyaz_sessions (session_id, date, start_time, end_time, total_duration_minutes, active_singing_duration_minutes, primary_raga, reference_sa, tempo_range_min, tempo_range_max, saptak_focus, time_of_day, physical_state, mental_focus, practice_location, duration_minutes, raga, practice_type, reference_sa_hz, self_assessed_quality, fatigue_level, mood, notes, goals_for_session, achievements_noted, challenges_faced, audio_file_path, audio_quality_score, analysis_completed, analysis_version, schema_version) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) RETURNING created_at, updated_at]
+[parameters: ('2b30b27d-b6c6-4922-b3da-9245a378ab88', '2026-02-02', '2026-02-02 18:09:08.211739', None, None, None, None, None, None, None, None, None, None, None, None, 45, 'Yaman', <PracticeType.AKAR: 'akar'>, None, 4, 2, None, 'Test session for system verification', None, None, None, None, None, 0, None, 1)]
+(Background on this error at: https://sqlalche.me/e/20/e3q8)
+2026-02-02 18:09:08 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:122 - 
+--- Test Results Summary ---
+2026-02-02 18:09:08 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:128 - Configuration: PASSED
+2026-02-02 18:09:08 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:128 - Database Operations: FAILED
+2026-02-02 18:09:08 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:134 - 
+Total: 2 tests, 1 passed, 1 failed
+2026-02-02 18:09:08 - riyaz_tracker.test.basic - ERROR - test_basic_functionality.py:137 - Some tests failed!
+2026-02-02 18:12:21 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:107 - Starting basic functionality tests...
+2026-02-02 18:12:21 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:117 - 
+--- Running Configuration Test ---
+2026-02-02 18:12:21 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:73 - Testing configuration...
+2026-02-02 18:12:21 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:77 - App name: Riyaz Tracker
+2026-02-02 18:12:21 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:78 - App version: 1.0.0
+2026-02-02 18:12:21 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:79 - Database URL: sqlite:///./data/database/riyaz_tracker.db
+2026-02-02 18:12:21 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:80 - Data root: data
+2026-02-02 18:12:21 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:97 - Configuration test passed
+2026-02-02 18:12:21 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:117 - 
+--- Running Database Operations Test ---
+2026-02-02 18:12:21 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:26 - Testing database operations...
+2026-02-02 18:12:21 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:47 - Created test session: cfd57a3b-2549-4408-9bf1-cba57c0c1467
+2026-02-02 18:12:21 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:55 - Successfully retrieved session: Yaman
+2026-02-02 18:12:21 - riyaz_tracker.test.basic - ERROR - test_basic_functionality.py:67 - Database operations test failed: Invalid isoformat string: '2026-02-01 23:03:23.138109'
+2026-02-02 18:12:21 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:122 - 
+--- Test Results Summary ---
+2026-02-02 18:12:21 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:128 - Configuration: PASSED
+2026-02-02 18:12:21 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:128 - Database Operations: FAILED
+2026-02-02 18:12:21 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:134 - 
+Total: 2 tests, 1 passed, 1 failed
+2026-02-02 18:12:21 - riyaz_tracker.test.basic - ERROR - test_basic_functionality.py:137 - Some tests failed!
+2026-02-02 18:12:38 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:107 - Starting basic functionality tests...
+2026-02-02 18:12:38 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:117 - 
+--- Running Configuration Test ---
+2026-02-02 18:12:38 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:73 - Testing configuration...
+2026-02-02 18:12:38 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:77 - App name: Riyaz Tracker
+2026-02-02 18:12:38 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:78 - App version: 1.0.0
+2026-02-02 18:12:38 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:79 - Database URL: sqlite:///./data/database/riyaz_tracker.db
+2026-02-02 18:12:38 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:80 - Data root: data
+2026-02-02 18:12:38 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:97 - Configuration test passed
+2026-02-02 18:12:38 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:117 - 
+--- Running Database Operations Test ---
+2026-02-02 18:12:38 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:26 - Testing database operations...
+2026-02-02 18:12:38 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:47 - Created test session: f29e7429-24c4-4142-a7c1-30ee168327b9
+2026-02-02 18:12:38 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:55 - Successfully retrieved session: Yaman
+2026-02-02 18:12:38 - riyaz_tracker.test.basic - ERROR - test_basic_functionality.py:67 - Database operations test failed: Invalid isoformat string: '2026-02-01 23:03:23.138109'
+2026-02-02 18:12:38 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:122 - 
+--- Test Results Summary ---
+2026-02-02 18:12:38 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:128 - Configuration: PASSED
+2026-02-02 18:12:38 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:128 - Database Operations: FAILED
+2026-02-02 18:12:38 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:134 - 
+Total: 2 tests, 1 passed, 1 failed
+2026-02-02 18:12:38 - riyaz_tracker.test.basic - ERROR - test_basic_functionality.py:137 - Some tests failed!
+2026-02-02 18:12:58 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:111 - Starting basic functionality tests...
+2026-02-02 18:12:58 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:121 - 
+--- Running Configuration Test ---
+2026-02-02 18:12:58 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:77 - Testing configuration...
+2026-02-02 18:12:58 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:81 - App name: Riyaz Tracker
+2026-02-02 18:12:58 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:82 - App version: 1.0.0
+2026-02-02 18:12:58 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:83 - Database URL: sqlite:///./data/database/riyaz_tracker.db
+2026-02-02 18:12:58 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:84 - Data root: data
+2026-02-02 18:12:58 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:101 - Configuration test passed
+2026-02-02 18:12:58 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:121 - 
+--- Running Database Operations Test ---
+2026-02-02 18:12:58 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:26 - Testing database operations...
+2026-02-02 18:12:58 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:47 - Created test session: 51671ee0-35b1-4f0a-89a7-2b10adc44148
+2026-02-02 18:12:58 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:55 - Successfully retrieved session: Yaman
+2026-02-02 18:12:58 - riyaz_tracker.test.basic - ERROR - test_basic_functionality.py:64 - Error querying all sessions: Invalid isoformat string: '2026-02-01 23:03:23.138109'
+2026-02-02 18:12:58 - riyaz_tracker.test.basic - ERROR - test_basic_functionality.py:71 - Database operations test failed: Invalid isoformat string: '2026-02-01 23:03:23.138109'
+2026-02-02 18:12:58 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:126 - 
+--- Test Results Summary ---
+2026-02-02 18:12:58 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:132 - Configuration: PASSED
+2026-02-02 18:12:58 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:132 - Database Operations: FAILED
+2026-02-02 18:12:58 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:138 - 
+Total: 2 tests, 1 passed, 1 failed
+2026-02-02 18:12:58 - riyaz_tracker.test.basic - ERROR - test_basic_functionality.py:141 - Some tests failed!
+2026-02-02 18:13:47 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:111 - Starting basic functionality tests...
+2026-02-02 18:13:47 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:121 - 
+--- Running Configuration Test ---
+2026-02-02 18:13:47 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:77 - Testing configuration...
+2026-02-02 18:13:47 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:81 - App name: Riyaz Tracker
+2026-02-02 18:13:47 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:82 - App version: 1.0.0
+2026-02-02 18:13:47 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:83 - Database URL: sqlite:///./data/database/riyaz_tracker.db
+2026-02-02 18:13:47 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:84 - Data root: data
+2026-02-02 18:13:47 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:101 - Configuration test passed
+2026-02-02 18:13:47 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:121 - 
+--- Running Database Operations Test ---
+2026-02-02 18:13:47 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:26 - Testing database operations...
+2026-02-02 18:13:47 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:47 - Created test session: 2f32404f-c84e-4e9c-8f0c-4246d9e7ba39
+2026-02-02 18:13:47 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:55 - Successfully retrieved session: Yaman
+2026-02-02 18:13:47 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:62 - Total sessions in database: 4
+2026-02-02 18:13:47 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:67 - Database operations test passed
+2026-02-02 18:13:47 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:126 - 
+--- Test Results Summary ---
+2026-02-02 18:13:47 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:132 - Configuration: PASSED
+2026-02-02 18:13:47 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:132 - Database Operations: PASSED
+2026-02-02 18:13:47 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:138 - 
+Total: 2 tests, 2 passed, 0 failed
+2026-02-02 18:13:47 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:144 - All tests passed!
+2026-02-02 18:13:58 - riyaz_tracker.server.runner - INFO - run_server.py:85 - Starting Riyaz Tracker development server...
+2026-02-02 18:13:58 - riyaz_tracker.server.runner - INFO - run_server.py:22 - Initializing database...
+2026-02-02 18:13:59 - riyaz_tracker.scripts.init_db - INFO - init_db.py:143 - Starting database initialization...
+2026-02-02 18:13:59 - riyaz_tracker.scripts.init_db - INFO - init_db.py:23 - Creating database schema...
+2026-02-02 18:13:59 - riyaz_tracker.scripts.init_db - INFO - init_db.py:25 - Database schema created successfully
+2026-02-02 18:13:59 - riyaz_tracker.scripts.init_db - INFO - init_db.py:30 - Populating raga reference data...
+2026-02-02 18:13:59 - riyaz_tracker.scripts.init_db - INFO - init_db.py:112 - Raga Yaman already exists, skipping
+2026-02-02 18:13:59 - riyaz_tracker.scripts.init_db - INFO - init_db.py:112 - Raga Bhairav already exists, skipping
+2026-02-02 18:13:59 - riyaz_tracker.scripts.init_db - INFO - init_db.py:112 - Raga Bhimpalasi already exists, skipping
+2026-02-02 18:13:59 - riyaz_tracker.scripts.init_db - INFO - init_db.py:112 - Raga Todi already exists, skipping
+2026-02-02 18:13:59 - riyaz_tracker.scripts.init_db - INFO - init_db.py:112 - Raga Malkauns already exists, skipping
+2026-02-02 18:13:59 - riyaz_tracker.scripts.init_db - INFO - init_db.py:114 - Raga reference data populated successfully
+2026-02-02 18:13:59 - riyaz_tracker.scripts.init_db - INFO - init_db.py:119 - Creating default user profile...
+2026-02-02 18:13:59 - riyaz_tracker.scripts.init_db - INFO - init_db.py:135 - User profile already exists, skipping
+2026-02-02 18:13:59 - riyaz_tracker.scripts.init_db - INFO - init_db.py:137 - User profile setup completed
+2026-02-02 18:13:59 - riyaz_tracker.scripts.init_db - INFO - init_db.py:157 - Database initialization completed successfully
+2026-02-02 18:13:59 - riyaz_tracker.server.runner - INFO - run_server.py:30 - Database initialization completed
+2026-02-02 18:13:59 - riyaz_tracker.server.runner - INFO - run_server.py:32 - Init output: Database engine created: sqlite:///./data/database/riyaz_tracker.db
+18:13:59 - INFO - Starting database initialization...
+18:13:59 - INFO - Creating database schema...
+18:13:59 - INFO - Database schema created successfully
+18:13:59 - INFO - Populating raga reference data...
+18:13:59 - INFO - Raga Yaman already exists, skipping
+18:13:59 - INFO - Raga Bhairav already exists, skipping
+18:13:59 - INFO - Raga Bhimpalasi already exists, skipping
+18:13:59 - INFO - Raga Todi already exists, skipping
+18:13:59 - INFO - Raga Malkauns already exists, skipping
+18:13:59 - INFO - Raga reference data populated successfully
+18:13:59 - INFO - Creating default user profile...
+18:13:59 - INFO - User profile already exists, skipping
+18:13:59 - INFO - User profile setup completed
+18:13:59 - INFO - Database initialization completed successfully
+
+2026-02-02 18:13:59 - riyaz_tracker.server.runner - INFO - run_server.py:43 - Running basic functionality tests...
+2026-02-02 18:14:01 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:111 - Starting basic functionality tests...
+2026-02-02 18:14:01 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:121 - 
+--- Running Configuration Test ---
+2026-02-02 18:14:01 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:77 - Testing configuration...
+2026-02-02 18:14:01 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:81 - App name: Riyaz Tracker
+2026-02-02 18:14:01 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:82 - App version: 1.0.0
+2026-02-02 18:14:01 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:83 - Database URL: sqlite:///./data/database/riyaz_tracker.db
+2026-02-02 18:14:01 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:84 - Data root: data
+2026-02-02 18:14:01 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:101 - Configuration test passed
+2026-02-02 18:14:01 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:121 - 
+--- Running Database Operations Test ---
+2026-02-02 18:14:01 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:26 - Testing database operations...
+2026-02-02 18:14:01 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:47 - Created test session: 8bd66fe4-7444-4e92-a587-a2fc872516ac
+2026-02-02 18:14:01 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:55 - Successfully retrieved session: Yaman
+2026-02-02 18:14:01 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:62 - Total sessions in database: 5
+2026-02-02 18:14:01 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:67 - Database operations test passed
+2026-02-02 18:14:01 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:126 - 
+--- Test Results Summary ---
+2026-02-02 18:14:01 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:132 - Configuration: PASSED
+2026-02-02 18:14:01 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:132 - Database Operations: PASSED
+2026-02-02 18:14:01 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:138 - 
+Total: 2 tests, 2 passed, 0 failed
+2026-02-02 18:14:01 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:144 - All tests passed!
+2026-02-02 18:14:01 - riyaz_tracker.server.runner - INFO - run_server.py:50 - Basic functionality tests passed
+2026-02-02 18:14:01 - riyaz_tracker.server.runner - INFO - run_server.py:52 - Test output: Database engine created: sqlite:///./data/database/riyaz_tracker.db
+18:14:01 - INFO - Starting basic functionality tests...
+18:14:01 - INFO - 
+--- Running Configuration Test ---
+18:14:01 - INFO - Testing configuration...
+18:14:01 - INFO - App name: Riyaz Tracker
+18:14:01 - INFO - App version: 1.0.0
+18:14:01 - INFO - Database URL: sqlite:///./data/database/riyaz_tracker.db
+18:14:01 - INFO - Data root: data
+18:14:01 - INFO - Configuration test passed
+18:14:01 - INFO - 
+--- Running Database Operations Test ---
+18:14:01 - INFO - Testing database operations...
+18:14:01 - INFO - Created test session: 8bd66fe4-7444-4e92-a587-a2fc872516ac
+18:14:01 - INFO - Successfully retrieved session: Yaman
+18:14:01 - INFO - Total sessions in database: 5
+18:14:01 - INFO - Database operations test passed
+18:14:01 - INFO - 
+--- Test Results Summary ---
+18:14:01 - INFO - Configuration: PASSED
+18:14:01 - INFO - Database Operations: PASSED
+18:14:01 - INFO - 
+Total: 2 tests, 2 passed, 0 failed
+18:14:01 - INFO - All tests passed!
+
+2026-02-02 18:14:01 - riyaz_tracker.server.runner - INFO - run_server.py:95 - System initialization completed successfully!
+2026-02-02 18:14:01 - riyaz_tracker.server.runner - INFO - run_server.py:96 - Starting server at http://127.0.0.1:8000
+2026-02-02 18:14:01 - riyaz_tracker.server.runner - INFO - run_server.py:97 - API documentation available at http://127.0.0.1:8000/docs
+2026-02-02 18:14:01 - riyaz_tracker.server.runner - INFO - run_server.py:63 - Starting FastAPI development server...
+2026-02-02 18:20:31 - riyaz_tracker.server.runner - INFO - run_server.py:85 - Starting Riyaz Tracker development server...
+2026-02-02 18:20:31 - riyaz_tracker.server.runner - INFO - run_server.py:22 - Initializing database...
+2026-02-02 18:20:32 - riyaz_tracker.scripts.init_db - INFO - init_db.py:143 - Starting database initialization...
+2026-02-02 18:20:32 - riyaz_tracker.scripts.init_db - INFO - init_db.py:23 - Creating database schema...
+2026-02-02 18:20:32 - riyaz_tracker.scripts.init_db - INFO - init_db.py:25 - Database schema created successfully
+2026-02-02 18:20:32 - riyaz_tracker.scripts.init_db - INFO - init_db.py:30 - Populating raga reference data...
+2026-02-02 18:20:32 - riyaz_tracker.scripts.init_db - INFO - init_db.py:112 - Raga Yaman already exists, skipping
+2026-02-02 18:20:32 - riyaz_tracker.scripts.init_db - INFO - init_db.py:112 - Raga Bhairav already exists, skipping
+2026-02-02 18:20:32 - riyaz_tracker.scripts.init_db - INFO - init_db.py:112 - Raga Bhimpalasi already exists, skipping
+2026-02-02 18:20:32 - riyaz_tracker.scripts.init_db - INFO - init_db.py:112 - Raga Todi already exists, skipping
+2026-02-02 18:20:32 - riyaz_tracker.scripts.init_db - INFO - init_db.py:112 - Raga Malkauns already exists, skipping
+2026-02-02 18:20:32 - riyaz_tracker.scripts.init_db - INFO - init_db.py:114 - Raga reference data populated successfully
+2026-02-02 18:20:32 - riyaz_tracker.scripts.init_db - INFO - init_db.py:119 - Creating default user profile...
+2026-02-02 18:20:32 - riyaz_tracker.scripts.init_db - INFO - init_db.py:135 - User profile already exists, skipping
+2026-02-02 18:20:32 - riyaz_tracker.scripts.init_db - INFO - init_db.py:137 - User profile setup completed
+2026-02-02 18:20:32 - riyaz_tracker.scripts.init_db - INFO - init_db.py:157 - Database initialization completed successfully
+2026-02-02 18:20:32 - riyaz_tracker.server.runner - INFO - run_server.py:30 - Database initialization completed
+2026-02-02 18:20:32 - riyaz_tracker.server.runner - INFO - run_server.py:32 - Init output: Database engine created: sqlite:///./data/database/riyaz_tracker.db
+18:20:32 - INFO - Starting database initialization...
+18:20:32 - INFO - Creating database schema...
+18:20:32 - INFO - Database schema created successfully
+18:20:32 - INFO - Populating raga reference data...
+18:20:32 - INFO - Raga Yaman already exists, skipping
+18:20:32 - INFO - Raga Bhairav already exists, skipping
+18:20:32 - INFO - Raga Bhimpalasi already exists, skipping
+18:20:32 - INFO - Raga Todi already exists, skipping
+18:20:32 - INFO - Raga Malkauns already exists, skipping
+18:20:32 - INFO - Raga reference data populated successfully
+18:20:32 - INFO - Creating default user profile...
+18:20:32 - INFO - User profile already exists, skipping
+18:20:32 - INFO - User profile setup completed
+18:20:32 - INFO - Database initialization completed successfully
+
+2026-02-02 18:20:32 - riyaz_tracker.server.runner - INFO - run_server.py:43 - Running basic functionality tests...
+2026-02-02 18:20:33 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:111 - Starting basic functionality tests...
+2026-02-02 18:20:33 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:121 - 
+--- Running Configuration Test ---
+2026-02-02 18:20:33 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:77 - Testing configuration...
+2026-02-02 18:20:33 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:81 - App name: Riyaz Tracker
+2026-02-02 18:20:33 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:82 - App version: 1.0.0
+2026-02-02 18:20:33 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:83 - Database URL: sqlite:///./data/database/riyaz_tracker.db
+2026-02-02 18:20:33 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:84 - Data root: data
+2026-02-02 18:20:33 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:101 - Configuration test passed
+2026-02-02 18:20:33 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:121 - 
+--- Running Database Operations Test ---
+2026-02-02 18:20:33 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:26 - Testing database operations...
+2026-02-02 18:20:33 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:47 - Created test session: 853baeef-c40f-41c8-bfb5-f53104245d5c
+2026-02-02 18:20:33 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:55 - Successfully retrieved session: Yaman
+2026-02-02 18:20:33 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:62 - Total sessions in database: 6
+2026-02-02 18:20:33 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:67 - Database operations test passed
+2026-02-02 18:20:33 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:126 - 
+--- Test Results Summary ---
+2026-02-02 18:20:33 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:132 - Configuration: PASSED
+2026-02-02 18:20:33 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:132 - Database Operations: PASSED
+2026-02-02 18:20:33 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:138 - 
+Total: 2 tests, 2 passed, 0 failed
+2026-02-02 18:20:33 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:144 - All tests passed!
+2026-02-02 18:20:34 - riyaz_tracker.server.runner - INFO - run_server.py:50 - Basic functionality tests passed
+2026-02-02 18:20:34 - riyaz_tracker.server.runner - INFO - run_server.py:52 - Test output: Database engine created: sqlite:///./data/database/riyaz_tracker.db
+18:20:33 - INFO - Starting basic functionality tests...
+18:20:33 - INFO - 
+--- Running Configuration Test ---
+18:20:33 - INFO - Testing configuration...
+18:20:33 - INFO - App name: Riyaz Tracker
+18:20:33 - INFO - App version: 1.0.0
+18:20:33 - INFO - Database URL: sqlite:///./data/database/riyaz_tracker.db
+18:20:33 - INFO - Data root: data
+18:20:33 - INFO - Configuration test passed
+18:20:33 - INFO - 
+--- Running Database Operations Test ---
+18:20:33 - INFO - Testing database operations...
+18:20:33 - INFO - Created test session: 853baeef-c40f-41c8-bfb5-f53104245d5c
+18:20:33 - INFO - Successfully retrieved session: Yaman
+18:20:33 - INFO - Total sessions in database: 6
+18:20:33 - INFO - Database operations test passed
+18:20:33 - INFO - 
+--- Test Results Summary ---
+18:20:33 - INFO - Configuration: PASSED
+18:20:33 - INFO - Database Operations: PASSED
+18:20:33 - INFO - 
+Total: 2 tests, 2 passed, 0 failed
+18:20:33 - INFO - All tests passed!
+
+2026-02-02 18:20:34 - riyaz_tracker.server.runner - INFO - run_server.py:95 - System initialization completed successfully!
+2026-02-02 18:20:34 - riyaz_tracker.server.runner - INFO - run_server.py:96 - Starting server at http://127.0.0.1:8000
+2026-02-02 18:20:34 - riyaz_tracker.server.runner - INFO - run_server.py:97 - API documentation available at http://127.0.0.1:8000/docs
+2026-02-02 18:20:34 - riyaz_tracker.server.runner - INFO - run_server.py:63 - Starting FastAPI development server...
+2026-02-02 18:21:39 - riyaz_tracker.server.runner - INFO - run_server.py:85 - Starting Riyaz Tracker development server...
+2026-02-02 18:21:39 - riyaz_tracker.server.runner - INFO - run_server.py:22 - Initializing database...
+2026-02-02 18:21:40 - riyaz_tracker.scripts.init_db - INFO - init_db.py:143 - Starting database initialization...
+2026-02-02 18:21:40 - riyaz_tracker.scripts.init_db - INFO - init_db.py:23 - Creating database schema...
+2026-02-02 18:21:40 - riyaz_tracker.scripts.init_db - INFO - init_db.py:25 - Database schema created successfully
+2026-02-02 18:21:40 - riyaz_tracker.scripts.init_db - INFO - init_db.py:30 - Populating raga reference data...
+2026-02-02 18:21:40 - riyaz_tracker.scripts.init_db - INFO - init_db.py:112 - Raga Yaman already exists, skipping
+2026-02-02 18:21:40 - riyaz_tracker.scripts.init_db - INFO - init_db.py:112 - Raga Bhairav already exists, skipping
+2026-02-02 18:21:40 - riyaz_tracker.scripts.init_db - INFO - init_db.py:112 - Raga Bhimpalasi already exists, skipping
+2026-02-02 18:21:40 - riyaz_tracker.scripts.init_db - INFO - init_db.py:112 - Raga Todi already exists, skipping
+2026-02-02 18:21:40 - riyaz_tracker.scripts.init_db - INFO - init_db.py:112 - Raga Malkauns already exists, skipping
+2026-02-02 18:21:40 - riyaz_tracker.scripts.init_db - INFO - init_db.py:114 - Raga reference data populated successfully
+2026-02-02 18:21:40 - riyaz_tracker.scripts.init_db - INFO - init_db.py:119 - Creating default user profile...
+2026-02-02 18:21:40 - riyaz_tracker.scripts.init_db - INFO - init_db.py:135 - User profile already exists, skipping
+2026-02-02 18:21:40 - riyaz_tracker.scripts.init_db - INFO - init_db.py:137 - User profile setup completed
+2026-02-02 18:21:40 - riyaz_tracker.scripts.init_db - INFO - init_db.py:157 - Database initialization completed successfully
+2026-02-02 18:21:40 - riyaz_tracker.server.runner - INFO - run_server.py:30 - Database initialization completed
+2026-02-02 18:21:40 - riyaz_tracker.server.runner - INFO - run_server.py:32 - Init output: Database engine created: sqlite:///./data/database/riyaz_tracker.db
+18:21:40 - INFO - Starting database initialization...
+18:21:40 - INFO - Creating database schema...
+18:21:40 - INFO - Database schema created successfully
+18:21:40 - INFO - Populating raga reference data...
+18:21:40 - INFO - Raga Yaman already exists, skipping
+18:21:40 - INFO - Raga Bhairav already exists, skipping
+18:21:40 - INFO - Raga Bhimpalasi already exists, skipping
+18:21:40 - INFO - Raga Todi already exists, skipping
+18:21:40 - INFO - Raga Malkauns already exists, skipping
+18:21:40 - INFO - Raga reference data populated successfully
+18:21:40 - INFO - Creating default user profile...
+18:21:40 - INFO - User profile already exists, skipping
+18:21:40 - INFO - User profile setup completed
+18:21:40 - INFO - Database initialization completed successfully
+
+2026-02-02 18:21:40 - riyaz_tracker.server.runner - INFO - run_server.py:43 - Running basic functionality tests...
+2026-02-02 18:21:42 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:111 - Starting basic functionality tests...
+2026-02-02 18:21:42 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:121 - 
+--- Running Configuration Test ---
+2026-02-02 18:21:42 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:77 - Testing configuration...
+2026-02-02 18:21:42 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:81 - App name: Riyaz Tracker
+2026-02-02 18:21:42 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:82 - App version: 1.0.0
+2026-02-02 18:21:42 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:83 - Database URL: sqlite:///./data/database/riyaz_tracker.db
+2026-02-02 18:21:42 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:84 - Data root: data
+2026-02-02 18:21:42 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:101 - Configuration test passed
+2026-02-02 18:21:42 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:121 - 
+--- Running Database Operations Test ---
+2026-02-02 18:21:42 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:26 - Testing database operations...
+2026-02-02 18:21:42 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:47 - Created test session: c5b989b3-210a-4008-a26f-f15c8a1fb08e
+2026-02-02 18:21:42 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:55 - Successfully retrieved session: Yaman
+2026-02-02 18:21:42 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:62 - Total sessions in database: 7
+2026-02-02 18:21:42 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:67 - Database operations test passed
+2026-02-02 18:21:42 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:126 - 
+--- Test Results Summary ---
+2026-02-02 18:21:42 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:132 - Configuration: PASSED
+2026-02-02 18:21:42 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:132 - Database Operations: PASSED
+2026-02-02 18:21:42 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:138 - 
+Total: 2 tests, 2 passed, 0 failed
+2026-02-02 18:21:42 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:144 - All tests passed!
+2026-02-02 18:21:42 - riyaz_tracker.server.runner - INFO - run_server.py:50 - Basic functionality tests passed
+2026-02-02 18:21:42 - riyaz_tracker.server.runner - INFO - run_server.py:52 - Test output: Database engine created: sqlite:///./data/database/riyaz_tracker.db
+18:21:42 - INFO - Starting basic functionality tests...
+18:21:42 - INFO - 
+--- Running Configuration Test ---
+18:21:42 - INFO - Testing configuration...
+18:21:42 - INFO - App name: Riyaz Tracker
+18:21:42 - INFO - App version: 1.0.0
+18:21:42 - INFO - Database URL: sqlite:///./data/database/riyaz_tracker.db
+18:21:42 - INFO - Data root: data
+18:21:42 - INFO - Configuration test passed
+18:21:42 - INFO - 
+--- Running Database Operations Test ---
+18:21:42 - INFO - Testing database operations...
+18:21:42 - INFO - Created test session: c5b989b3-210a-4008-a26f-f15c8a1fb08e
+18:21:42 - INFO - Successfully retrieved session: Yaman
+18:21:42 - INFO - Total sessions in database: 7
+18:21:42 - INFO - Database operations test passed
+18:21:42 - INFO - 
+--- Test Results Summary ---
+18:21:42 - INFO - Configuration: PASSED
+18:21:42 - INFO - Database Operations: PASSED
+18:21:42 - INFO - 
+Total: 2 tests, 2 passed, 0 failed
+18:21:42 - INFO - All tests passed!
+
+2026-02-02 18:21:42 - riyaz_tracker.server.runner - INFO - run_server.py:95 - System initialization completed successfully!
+2026-02-02 18:21:42 - riyaz_tracker.server.runner - INFO - run_server.py:96 - Starting server at http://127.0.0.1:8000
+2026-02-02 18:21:42 - riyaz_tracker.server.runner - INFO - run_server.py:97 - API documentation available at http://127.0.0.1:8000/docs
+2026-02-02 18:21:42 - riyaz_tracker.server.runner - INFO - run_server.py:63 - Starting FastAPI development server...
+2026-02-02 18:23:53 - riyaz_tracker.server.runner - INFO - run_server.py:85 - Starting Riyaz Tracker development server...
+2026-02-02 18:23:53 - riyaz_tracker.server.runner - INFO - run_server.py:22 - Initializing database...
+2026-02-02 18:23:54 - riyaz_tracker.scripts.init_db - INFO - init_db.py:143 - Starting database initialization...
+2026-02-02 18:23:54 - riyaz_tracker.scripts.init_db - INFO - init_db.py:23 - Creating database schema...
+2026-02-02 18:23:54 - riyaz_tracker.scripts.init_db - INFO - init_db.py:25 - Database schema created successfully
+2026-02-02 18:23:54 - riyaz_tracker.scripts.init_db - INFO - init_db.py:30 - Populating raga reference data...
+2026-02-02 18:23:54 - riyaz_tracker.scripts.init_db - INFO - init_db.py:112 - Raga Yaman already exists, skipping
+2026-02-02 18:23:54 - riyaz_tracker.scripts.init_db - INFO - init_db.py:112 - Raga Bhairav already exists, skipping
+2026-02-02 18:23:54 - riyaz_tracker.scripts.init_db - INFO - init_db.py:112 - Raga Bhimpalasi already exists, skipping
+2026-02-02 18:23:54 - riyaz_tracker.scripts.init_db - INFO - init_db.py:112 - Raga Todi already exists, skipping
+2026-02-02 18:23:54 - riyaz_tracker.scripts.init_db - INFO - init_db.py:112 - Raga Malkauns already exists, skipping
+2026-02-02 18:23:54 - riyaz_tracker.scripts.init_db - INFO - init_db.py:114 - Raga reference data populated successfully
+2026-02-02 18:23:54 - riyaz_tracker.scripts.init_db - INFO - init_db.py:119 - Creating default user profile...
+2026-02-02 18:23:54 - riyaz_tracker.scripts.init_db - INFO - init_db.py:135 - User profile already exists, skipping
+2026-02-02 18:23:54 - riyaz_tracker.scripts.init_db - INFO - init_db.py:137 - User profile setup completed
+2026-02-02 18:23:54 - riyaz_tracker.scripts.init_db - INFO - init_db.py:157 - Database initialization completed successfully
+2026-02-02 18:23:54 - riyaz_tracker.server.runner - INFO - run_server.py:30 - Database initialization completed
+2026-02-02 18:23:54 - riyaz_tracker.server.runner - INFO - run_server.py:32 - Init output: Database engine created: sqlite:///./data/database/riyaz_tracker.db
+18:23:54 - INFO - Starting database initialization...
+18:23:54 - INFO - Creating database schema...
+18:23:54 - INFO - Database schema created successfully
+18:23:54 - INFO - Populating raga reference data...
+18:23:54 - INFO - Raga Yaman already exists, skipping
+18:23:54 - INFO - Raga Bhairav already exists, skipping
+18:23:54 - INFO - Raga Bhimpalasi already exists, skipping
+18:23:54 - INFO - Raga Todi already exists, skipping
+18:23:54 - INFO - Raga Malkauns already exists, skipping
+18:23:54 - INFO - Raga reference data populated successfully
+18:23:54 - INFO - Creating default user profile...
+18:23:54 - INFO - User profile already exists, skipping
+18:23:54 - INFO - User profile setup completed
+18:23:54 - INFO - Database initialization completed successfully
+
+2026-02-02 18:23:54 - riyaz_tracker.server.runner - INFO - run_server.py:43 - Running basic functionality tests...
+2026-02-02 18:23:55 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:111 - Starting basic functionality tests...
+2026-02-02 18:23:55 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:121 - 
+--- Running Configuration Test ---
+2026-02-02 18:23:55 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:77 - Testing configuration...
+2026-02-02 18:23:55 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:81 - App name: Riyaz Tracker
+2026-02-02 18:23:55 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:82 - App version: 1.0.0
+2026-02-02 18:23:55 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:83 - Database URL: sqlite:///./data/database/riyaz_tracker.db
+2026-02-02 18:23:55 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:84 - Data root: data
+2026-02-02 18:23:55 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:101 - Configuration test passed
+2026-02-02 18:23:55 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:121 - 
+--- Running Database Operations Test ---
+2026-02-02 18:23:55 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:26 - Testing database operations...
+2026-02-02 18:23:55 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:47 - Created test session: 4f15ac9a-225a-44ff-95b9-501132f0b36a
+2026-02-02 18:23:55 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:55 - Successfully retrieved session: Yaman
+2026-02-02 18:23:55 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:62 - Total sessions in database: 8
+2026-02-02 18:23:55 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:67 - Database operations test passed
+2026-02-02 18:23:55 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:126 - 
+--- Test Results Summary ---
+2026-02-02 18:23:55 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:132 - Configuration: PASSED
+2026-02-02 18:23:55 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:132 - Database Operations: PASSED
+2026-02-02 18:23:55 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:138 - 
+Total: 2 tests, 2 passed, 0 failed
+2026-02-02 18:23:55 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:144 - All tests passed!
+2026-02-02 18:23:56 - riyaz_tracker.server.runner - INFO - run_server.py:50 - Basic functionality tests passed
+2026-02-02 18:23:56 - riyaz_tracker.server.runner - INFO - run_server.py:52 - Test output: Database engine created: sqlite:///./data/database/riyaz_tracker.db
+18:23:55 - INFO - Starting basic functionality tests...
+18:23:55 - INFO - 
+--- Running Configuration Test ---
+18:23:55 - INFO - Testing configuration...
+18:23:55 - INFO - App name: Riyaz Tracker
+18:23:55 - INFO - App version: 1.0.0
+18:23:55 - INFO - Database URL: sqlite:///./data/database/riyaz_tracker.db
+18:23:55 - INFO - Data root: data
+18:23:55 - INFO - Configuration test passed
+18:23:55 - INFO - 
+--- Running Database Operations Test ---
+18:23:55 - INFO - Testing database operations...
+18:23:55 - INFO - Created test session: 4f15ac9a-225a-44ff-95b9-501132f0b36a
+18:23:55 - INFO - Successfully retrieved session: Yaman
+18:23:55 - INFO - Total sessions in database: 8
+18:23:55 - INFO - Database operations test passed
+18:23:55 - INFO - 
+--- Test Results Summary ---
+18:23:55 - INFO - Configuration: PASSED
+18:23:55 - INFO - Database Operations: PASSED
+18:23:55 - INFO - 
+Total: 2 tests, 2 passed, 0 failed
+18:23:55 - INFO - All tests passed!
+
+2026-02-02 18:23:56 - riyaz_tracker.server.runner - INFO - run_server.py:95 - System initialization completed successfully!
+2026-02-02 18:23:56 - riyaz_tracker.server.runner - INFO - run_server.py:96 - Starting server at http://127.0.0.1:8000
+2026-02-02 18:23:56 - riyaz_tracker.server.runner - INFO - run_server.py:97 - API documentation available at http://127.0.0.1:8000/docs
+2026-02-02 18:23:56 - riyaz_tracker.server.runner - INFO - run_server.py:63 - Starting FastAPI development server...
+2026-02-02 18:25:39 - riyaz_tracker.server.runner - INFO - run_server.py:85 - Starting Riyaz Tracker development server...
+2026-02-02 18:25:39 - riyaz_tracker.server.runner - INFO - run_server.py:22 - Initializing database...
+2026-02-02 18:25:40 - riyaz_tracker.scripts.init_db - INFO - init_db.py:143 - Starting database initialization...
+2026-02-02 18:25:40 - riyaz_tracker.scripts.init_db - INFO - init_db.py:23 - Creating database schema...
+2026-02-02 18:25:40 - riyaz_tracker.scripts.init_db - INFO - init_db.py:25 - Database schema created successfully
+2026-02-02 18:25:40 - riyaz_tracker.scripts.init_db - INFO - init_db.py:30 - Populating raga reference data...
+2026-02-02 18:25:40 - riyaz_tracker.scripts.init_db - INFO - init_db.py:112 - Raga Yaman already exists, skipping
+2026-02-02 18:25:40 - riyaz_tracker.scripts.init_db - INFO - init_db.py:112 - Raga Bhairav already exists, skipping
+2026-02-02 18:25:40 - riyaz_tracker.scripts.init_db - INFO - init_db.py:112 - Raga Bhimpalasi already exists, skipping
+2026-02-02 18:25:40 - riyaz_tracker.scripts.init_db - INFO - init_db.py:112 - Raga Todi already exists, skipping
+2026-02-02 18:25:40 - riyaz_tracker.scripts.init_db - INFO - init_db.py:112 - Raga Malkauns already exists, skipping
+2026-02-02 18:25:40 - riyaz_tracker.scripts.init_db - INFO - init_db.py:114 - Raga reference data populated successfully
+2026-02-02 18:25:40 - riyaz_tracker.scripts.init_db - INFO - init_db.py:119 - Creating default user profile...
+2026-02-02 18:25:40 - riyaz_tracker.scripts.init_db - INFO - init_db.py:135 - User profile already exists, skipping
+2026-02-02 18:25:40 - riyaz_tracker.scripts.init_db - INFO - init_db.py:137 - User profile setup completed
+2026-02-02 18:25:40 - riyaz_tracker.scripts.init_db - INFO - init_db.py:157 - Database initialization completed successfully
+2026-02-02 18:25:40 - riyaz_tracker.server.runner - INFO - run_server.py:30 - Database initialization completed
+2026-02-02 18:25:40 - riyaz_tracker.server.runner - INFO - run_server.py:32 - Init output: Database engine created: sqlite:///./data/database/riyaz_tracker.db
+18:25:40 - INFO - Starting database initialization...
+18:25:40 - INFO - Creating database schema...
+18:25:40 - INFO - Database schema created successfully
+18:25:40 - INFO - Populating raga reference data...
+18:25:40 - INFO - Raga Yaman already exists, skipping
+18:25:40 - INFO - Raga Bhairav already exists, skipping
+18:25:40 - INFO - Raga Bhimpalasi already exists, skipping
+18:25:40 - INFO - Raga Todi already exists, skipping
+18:25:40 - INFO - Raga Malkauns already exists, skipping
+18:25:40 - INFO - Raga reference data populated successfully
+18:25:40 - INFO - Creating default user profile...
+18:25:40 - INFO - User profile already exists, skipping
+18:25:40 - INFO - User profile setup completed
+18:25:40 - INFO - Database initialization completed successfully
+
+2026-02-02 18:25:40 - riyaz_tracker.server.runner - INFO - run_server.py:43 - Running basic functionality tests...
+2026-02-02 18:25:41 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:111 - Starting basic functionality tests...
+2026-02-02 18:25:41 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:121 - 
+--- Running Configuration Test ---
+2026-02-02 18:25:41 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:77 - Testing configuration...
+2026-02-02 18:25:41 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:81 - App name: Riyaz Tracker
+2026-02-02 18:25:41 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:82 - App version: 1.0.0
+2026-02-02 18:25:41 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:83 - Database URL: sqlite:///./data/database/riyaz_tracker.db
+2026-02-02 18:25:41 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:84 - Data root: data
+2026-02-02 18:25:41 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:101 - Configuration test passed
+2026-02-02 18:25:41 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:121 - 
+--- Running Database Operations Test ---
+2026-02-02 18:25:41 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:26 - Testing database operations...
+2026-02-02 18:25:41 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:47 - Created test session: f1b677e0-1113-478f-abfa-3c597800a84d
+2026-02-02 18:25:41 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:55 - Successfully retrieved session: Yaman
+2026-02-02 18:25:41 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:62 - Total sessions in database: 9
+2026-02-02 18:25:41 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:67 - Database operations test passed
+2026-02-02 18:25:41 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:126 - 
+--- Test Results Summary ---
+2026-02-02 18:25:41 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:132 - Configuration: PASSED
+2026-02-02 18:25:41 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:132 - Database Operations: PASSED
+2026-02-02 18:25:41 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:138 - 
+Total: 2 tests, 2 passed, 0 failed
+2026-02-02 18:25:41 - riyaz_tracker.test.basic - INFO - test_basic_functionality.py:144 - All tests passed!
+2026-02-02 18:25:41 - riyaz_tracker.server.runner - INFO - run_server.py:50 - Basic functionality tests passed
+2026-02-02 18:25:41 - riyaz_tracker.server.runner - INFO - run_server.py:52 - Test output: Database engine created: sqlite:///./data/database/riyaz_tracker.db
+18:25:41 - INFO - Starting basic functionality tests...
+18:25:41 - INFO - 
+--- Running Configuration Test ---
+18:25:41 - INFO - Testing configuration...
+18:25:41 - INFO - App name: Riyaz Tracker
+18:25:41 - INFO - App version: 1.0.0
+18:25:41 - INFO - Database URL: sqlite:///./data/database/riyaz_tracker.db
+18:25:41 - INFO - Data root: data
+18:25:41 - INFO - Configuration test passed
+18:25:41 - INFO - 
+--- Running Database Operations Test ---
+18:25:41 - INFO - Testing database operations...
+18:25:41 - INFO - Created test session: f1b677e0-1113-478f-abfa-3c597800a84d
+18:25:41 - INFO - Successfully retrieved session: Yaman
+18:25:41 - INFO - Total sessions in database: 9
+18:25:41 - INFO - Database operations test passed
+18:25:41 - INFO - 
+--- Test Results Summary ---
+18:25:41 - INFO - Configuration: PASSED
+18:25:41 - INFO - Database Operations: PASSED
+18:25:41 - INFO - 
+Total: 2 tests, 2 passed, 0 failed
+18:25:41 - INFO - All tests passed!
+
+2026-02-02 18:25:41 - riyaz_tracker.server.runner - INFO - run_server.py:95 - System initialization completed successfully!
+2026-02-02 18:25:41 - riyaz_tracker.server.runner - INFO - run_server.py:96 - Starting server at http://127.0.0.1:8000
+2026-02-02 18:25:41 - riyaz_tracker.server.runner - INFO - run_server.py:97 - API documentation available at http://127.0.0.1:8000/docs
+2026-02-02 18:25:41 - riyaz_tracker.server.runner - INFO - run_server.py:63 - Starting FastAPI development server...

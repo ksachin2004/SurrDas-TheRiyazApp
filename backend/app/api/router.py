@@ -9,6 +9,7 @@ from fastapi import APIRouter
 from app.api.sessions import router as sessions_router
 from app.api.analysis import router as analysis_router
 from app.api.calibration import router as calibration_router
+from app.api.analytics import router as analytics_router
 
 # Create main API router
 api_router = APIRouter()
@@ -30,4 +31,10 @@ api_router.include_router(
     calibration_router,
     prefix="/calibration",
     tags=["calibration"]
+)
+
+api_router.include_router(
+    analytics_router,
+    prefix="/analytics",
+    tags=["analytics"]
 )

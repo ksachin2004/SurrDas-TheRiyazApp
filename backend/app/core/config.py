@@ -9,7 +9,7 @@ import os
 from pathlib import Path
 from typing import List, Optional
 
-from pydantic import Field, validator
+from pydantic import Field, field_validator
 from pydantic_settings import BaseSettings
 
 
@@ -63,14 +63,16 @@ class Settings(BaseSettings):
         default=365, description="Backup retention period in days"
     )
     
-    @validator("pitch_detection_algorithms", pre=True)
+    @field_validator("pitch_detection_algorithms", mode="before")
+    @classmethod
     def parse_algorithms_list(cls, v):
         """Parse comma-separated string into list."""
         if isinstance(v, str):
             return [alg.strip() for alg in v.split(",")]
         return v
     
-    @validator("log_level")
+    @field_validator("log_level")
+    @classmethod
     def validate_log_level(cls, v: str) -> str:
         """Validate log level is supported."""
         valid_levels = ["DEBUG", "INFO", "WARNING", "ERROR", "CRITICAL"]
@@ -78,7 +80,8 @@ class Settings(BaseSettings):
             raise ValueError(f"Log level must be one of: {valid_levels}")
         return v.upper()
     
-    @validator("audio_format")
+    @field_validator("audio_format")
+    @classmethod
     def validate_audio_format(cls, v: str) -> str:
         """Validate audio format is supported."""
         valid_formats = ["wav", "flac", "m4a"]
@@ -86,14 +89,16 @@ class Settings(BaseSettings):
             raise ValueError(f"Audio format must be one of: {valid_formats}")
         return v.lower()
     
-    @validator("confidence_threshold")
+    @field_validator("confidence_threshold")
+    @classmethod
     def validate_confidence_threshold(cls, v: float) -> float:
         """Validate confidence threshold is in valid range."""
         if not 0.0 <= v <= 1.0:
             raise ValueError("Confidence threshold must be between 0.0 and 1.0")
         return v
     
-    @validator("default_sa_frequency")
+    @field_validator("default_sa_frequency")
+    @classmethod
     def validate_sa_frequency(cls, v: float) -> float:
         """Validate Sa frequency is in reasonable vocal range."""
         if not 80.0 <= v <= 400.0:

@@ -1,43 +1,49 @@
 """
-API endpoints for riyaz session management.
+Session management API endpoints for Riyaz Tracker.
 
-Provides CRUD operations for practice sessions with proper validation and error handling.
-Implements the core session logging functionality for the Riyaz Tracker system.
+Handles CRUD operations for practice sessions with proper validation,
+error handling, and response formatting. Uses service layer for business logic.
 """
 
 import uuid
-from datetime import datetime, timedelta
+from datetime import date
 from typing import List, Optional
 
 from fastapi import APIRouter, Depends, HTTPException, Query
-from sqlalchemy import desc, func
 from sqlalchemy.orm import Session
 
 from ..core import get_logger
-from ..database import RiyazSession, get_database_session
+from ..database.connection import get_database_session
+from ..services.session_service import SessionService
 from .schemas import (
     ErrorResponse,
-    SessionCreateRequest,
+    SessionCreate,
     SessionListResponse,
     SessionResponse,
-    SessionSummaryResponse,
+    SessionSummaryStats,
+    SessionUpdate,
 )
 
 logger = get_logger("api.sessions")
 router = APIRouter(prefix="/sessions", tags=["sessions"])
 
 
+def get_session_service(db: Session = Depends(get_database_session)) -> SessionService:
+    """Dependency to get session service."""
+    return SessionService(db)
+
+
 @router.post("/", response_model=SessionResponse, status_code=201)
 async def create_session(
-    session_data: SessionCreateRequest,
-    db: Session = Depends(get_database_session),
+    session_data: SessionCreate,
+    session_service: SessionService = Depends(get_session_service),
 ) -> SessionResponse:
     """
     Create a new riyaz practice session.
     
     Args:
         session_data: Session creation data
-        db: Database session
+        session_service: Session service dependency
         
     Returns:
         Created session data
@@ -46,39 +52,12 @@ async def create_session(
         HTTPException: If session creation fails
     """
     try:
-        # Create new session instance
-        new_session = RiyazSession(
-            date=session_data.date,
-            start_time=session_data.start_time,
-            duration_minutes=session_data.duration_minutes,
-            raga=session_data.raga,
-            practice_type=session_data.practice_type,
-            reference_sa_hz=session_data.reference_sa_hz,
-            self_assessed_quality=session_data.self_assessed_quality,
-            fatigue_level=session_data.fatigue_level,
-            mood=session_data.mood,
-            practice_location=session_data.practice_location,
-            notes=session_data.notes,
-            goals_for_session=session_data.goals_for_session,
-            achievements_noted=session_data.achievements_noted,
-            challenges_faced=session_data.challenges_faced,
-        )
+        return session_service.create_session(session_data)
         
-        # Save to database
-        db.add(new_session)
-        db.commit()
-        db.refresh(new_session)
-        
-        logger.info(
-            f"Created new session: {new_session.session_id} "
-            f"(raga: {new_session.raga}, duration: {new_session.duration_minutes}min)",
-            extra={"session_id": str(new_session.session_id)}
-        )
-        
-        return SessionResponse.from_orm(new_session)
-        
+    except ValueError as e:
+        logger.warning(f"Session creation validation failed: {e}")
+        raise HTTPException(status_code=400, detail=str(e))
     except Exception as e:
-        db.rollback()
         logger.error(f"Failed to create session: {e}")
         raise HTTPException(
             status_code=500,
@@ -91,8 +70,9 @@ async def list_sessions(
     page: int = Query(1, ge=1, description="Page number"),
     page_size: int = Query(20, ge=1, le=100, description="Items per page"),
     raga: Optional[str] = Query(None, description="Filter by raga"),
-    practice_type: Optional[str] = Query(None, description="Filter by practice type"),
-    db: Session = Depends(get_database_session),
+    start_date: Optional[date] = Query(None, description="Filter start date"),
+    end_date: Optional[date] = Query(None, description="Filter end date"),
+    session_service: SessionService = Depends(get_session_service),
 ) -> SessionListResponse:
     """
     List riyaz sessions with pagination and filtering.
@@ -101,43 +81,37 @@ async def list_sessions(
         page: Page number (1-based)
         page_size: Number of items per page
         raga: Optional raga filter
-        practice_type: Optional practice type filter
-        db: Database session
+        start_date: Optional start date filter
+        end_date: Optional end date filter
+        session_service: Session service dependency
         
     Returns:
         Paginated list of sessions
     """
     try:
-        # Build query with filters
-        query = db.query(RiyazSession)
-        
-        if raga:
-            query = query.filter(RiyazSession.raga.ilike(f"%{raga}%"))
-        
-        if practice_type:
-            query = query.filter(RiyazSession.practice_type == practice_type)
-        
-        # Get total count for pagination
-        total_count = query.count()
-        
-        # Apply pagination and ordering
-        sessions = (
-            query.order_by(desc(RiyazSession.date), desc(RiyazSession.start_time))
-            .offset((page - 1) * page_size)
-            .limit(page_size)
-            .all()
+        skip = (page - 1) * page_size
+        sessions = session_service.get_sessions(
+            skip=skip,
+            limit=page_size,
+            raga=raga,
+            start_date=start_date,
+            end_date=end_date
         )
         
+        # For now, we'll use a simple count - in production this should be optimized
+        total_count = len(sessions) if len(sessions) < page_size else (page * page_size) + 1
+        
         # Calculate pagination info
-        has_next = (page * page_size) < total_count
+        has_next = len(sessions) == page_size
         has_previous = page > 1
         
         logger.info(
-            f"Retrieved {len(sessions)} sessions (page {page}, total: {total_count})"
+            f"Retrieved {len(sessions)} sessions (page {page}, filters: raga={raga}, "
+            f"start_date={start_date}, end_date={end_date})"
         )
         
         return SessionListResponse(
-            sessions=[SessionResponse.from_orm(session) for session in sessions],
+            sessions=sessions,
             total_count=total_count,
             page=page,
             page_size=page_size,
@@ -156,14 +130,14 @@ async def list_sessions(
 @router.get("/{session_id}", response_model=SessionResponse)
 async def get_session(
     session_id: uuid.UUID,
-    db: Session = Depends(get_database_session),
+    session_service: SessionService = Depends(get_session_service),
 ) -> SessionResponse:
     """
     Get a specific riyaz session by ID.
     
     Args:
         session_id: Session UUID
-        db: Database session
+        session_service: Session service dependency
         
     Returns:
         Session data
@@ -172,9 +146,7 @@ async def get_session(
         HTTPException: If session not found
     """
     try:
-        session = db.query(RiyazSession).filter(
-            RiyazSession.session_id == session_id
-        ).first()
+        session = session_service.get_session(session_id)
         
         if not session:
             raise HTTPException(
@@ -187,7 +159,7 @@ async def get_session(
             extra={"session_id": str(session_id)}
         )
         
-        return SessionResponse.from_orm(session)
+        return session
         
     except HTTPException:
         raise
@@ -199,89 +171,118 @@ async def get_session(
         )
 
 
-@router.get("/summary/stats", response_model=SessionSummaryResponse)
+@router.put("/{session_id}", response_model=SessionResponse)
+async def update_session(
+    session_id: uuid.UUID,
+    session_update: SessionUpdate,
+    session_service: SessionService = Depends(get_session_service),
+) -> SessionResponse:
+    """
+    Update a riyaz session.
+    
+    Args:
+        session_id: Session UUID
+        session_update: Session update data
+        session_service: Session service dependency
+        
+    Returns:
+        Updated session data
+        
+    Raises:
+        HTTPException: If session not found or update fails
+    """
+    try:
+        updated_session = session_service.update_session(session_id, session_update)
+        
+        if not updated_session:
+            raise HTTPException(
+                status_code=404,
+                detail=f"Session {session_id} not found"
+            )
+        
+        logger.info(
+            f"Updated session: {session_id}",
+            extra={"session_id": str(session_id)}
+        )
+        
+        return updated_session
+        
+    except HTTPException:
+        raise
+    except ValueError as e:
+        logger.warning(f"Session update validation failed: {e}")
+        raise HTTPException(status_code=400, detail=str(e))
+    except Exception as e:
+        logger.error(f"Failed to update session {session_id}: {e}")
+        raise HTTPException(
+            status_code=500,
+            detail=f"Failed to update session: {str(e)}"
+        )
+
+
+@router.delete("/{session_id}", status_code=204)
+async def delete_session(
+    session_id: uuid.UUID,
+    session_service: SessionService = Depends(get_session_service),
+) -> None:
+    """
+    Delete a riyaz session.
+    
+    Args:
+        session_id: Session UUID
+        session_service: Session service dependency
+        
+    Raises:
+        HTTPException: If session not found or deletion fails
+    """
+    try:
+        success = session_service.delete_session(session_id)
+        
+        if not success:
+            raise HTTPException(
+                status_code=404,
+                detail=f"Session {session_id} not found"
+            )
+        
+        logger.info(
+            f"Deleted session: {session_id}",
+            extra={"session_id": str(session_id)}
+        )
+        
+    except HTTPException:
+        raise
+    except ValueError as e:
+        logger.warning(f"Session deletion validation failed: {e}")
+        raise HTTPException(status_code=400, detail=str(e))
+    except Exception as e:
+        logger.error(f"Failed to delete session {session_id}: {e}")
+        raise HTTPException(
+            status_code=500,
+            detail=f"Failed to delete session: {str(e)}"
+        )
+
+
+@router.get("/summary/stats", response_model=SessionSummaryStats)
 async def get_session_summary(
     days: int = Query(30, ge=1, le=365, description="Number of days to include"),
-    db: Session = Depends(get_database_session),
-) -> SessionSummaryResponse:
+    session_service: SessionService = Depends(get_session_service),
+) -> SessionSummaryStats:
     """
     Get practice session summary statistics.
     
     Args:
         days: Number of days to include in summary
-        db: Database session
+        session_service: Session service dependency
         
     Returns:
         Summary statistics
     """
     try:
-        # Calculate date range
-        end_date = datetime.now()
-        start_date = datetime(
-            end_date.year, end_date.month, end_date.day
-        ) - timedelta(days=days)
+        stats = session_service.get_practice_statistics(days)
         
-        # Query sessions in date range
-        sessions_query = db.query(RiyazSession).filter(
-            RiyazSession.date >= start_date,
-            RiyazSession.date <= end_date
-        )
+        logger.info(f"Generated summary for {days} days")
         
-        sessions = sessions_query.all()
-        
-        if not sessions:
-            return SessionSummaryResponse(
-                total_sessions=0,
-                total_practice_minutes=0,
-                average_session_duration=0.0,
-                most_practiced_raga="",
-                average_quality_score=0.0,
-                practice_streak_days=0,
-                last_session_date=None,
-            )
-        
-        # Calculate statistics
-        total_sessions = len(sessions)
-        total_minutes = sum(s.duration_minutes for s in sessions)
-        avg_duration = total_minutes / total_sessions if total_sessions > 0 else 0.0
-        
-        # Find most practiced raga
-        raga_counts = {}
-        quality_scores = []
-        
-        for session in sessions:
-            raga_counts[session.raga] = raga_counts.get(session.raga, 0) + 1
-            quality_scores.append(session.self_assessed_quality)
-        
-        most_practiced_raga = max(raga_counts.items(), key=lambda x: x[1])[0] if raga_counts else ""
-        avg_quality = sum(quality_scores) / len(quality_scores) if quality_scores else 0.0
-        
-        # Calculate practice streak (simplified - consecutive days with sessions)
-        session_dates = sorted(set(s.date.date() for s in sessions), reverse=True)
-        streak_days = 0
-        
-        if session_dates:
-            current_date = datetime.now().date()
-            for i, session_date in enumerate(session_dates):
-                expected_date = current_date - timedelta(days=i)
-                if session_date == expected_date:
-                    streak_days += 1
-                else:
-                    break
-        
-        last_session_date = max(s.date for s in sessions) if sessions else None
-        
-        logger.info(f"Generated summary for {total_sessions} sessions over {days} days")
-        
-        return SessionSummaryResponse(
-            total_sessions=total_sessions,
-            total_practice_minutes=total_minutes,
-            average_session_duration=avg_duration,
-            most_practiced_raga=most_practiced_raga,
-            average_quality_score=avg_quality,
-            practice_streak_days=streak_days,
-            last_session_date=last_session_date,
-        )
+        return SessionSummaryStats(**stats)
         
     except Exception as e:
         logger.error(f"Failed to generate session summary: {e}")

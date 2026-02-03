@@ -30,8 +30,7 @@ class PitchAnalysisResponse(BaseModel):
     drift_amount_cents: Optional[float]
     computed_at: datetime
     
-    class Config:
-        from_attributes = True
+    model_config = {"from_attributes": True}
 
 
 class SwarAnalysisResponse(BaseModel):
@@ -44,8 +43,7 @@ class SwarAnalysisResponse(BaseModel):
     transition_smoothness_score: Optional[float]
     computed_at: datetime
     
-    class Config:
-        from_attributes = True
+    model_config = {"from_attributes": True}
 
 
 class RagaAnalysisResponse(BaseModel):
@@ -60,8 +58,7 @@ class RagaAnalysisResponse(BaseModel):
     raga_purity_score: Optional[float]
     computed_at: datetime
     
-    class Config:
-        from_attributes = True
+    model_config = {"from_attributes": True}
 
 
 @router.get("/pitch/{session_id}", response_model=PitchAnalysisResponse)
